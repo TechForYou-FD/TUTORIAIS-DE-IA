@@ -302,3 +302,20 @@ section{padding:88px 0;position:relative;}
   section{padding:64px 0;}
   .hero-stats{gap:26px;}
 }
+
+/* ===========================================================
+   Atalhos diretos + contador de acessos em destaque (hero)
+   =========================================================== */
+.hero-actions--tight{margin:22px 0 48px;}
+.visit-counter--hero{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;margin:22px 0 0;padding:11px 22px;font-size:.95rem;color:var(--text-muted);border:1px solid var(--primary);background:linear-gradient(135deg,rgba(90,162,255,.14),rgba(224,36,125,.14));box-shadow:var(--shadow-soft);}
+.visit-counter--hero strong{font-family:'Bricolage Grotesque',sans-serif;font-size:1.2rem;color:var(--text);}
+.quick-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 0;}
+.quick-links-label{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);margin-right:4px;}
+.quick-link{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);transition:transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);}
+.quick-link:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow-soft);}
+@media (max-width:760px){
+  .hero-actions{gap:10px;}
+  .hero-actions .btn-lg{padding:12px 18px;font-size:.92rem;}
+  .quick-links-label{flex-basis:100%;margin:0 0 -2px;}
+  .quick-link{padding:9px 15px;font-size:.88rem;}
+}
