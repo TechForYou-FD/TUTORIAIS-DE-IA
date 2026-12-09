@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T03:26:59.276Z",
+  "updatedAt": "2026-12-09T20:15:26.800Z",
   "channel": {
     "name": "TechForYou",
     "handle": "@TechForYou-ww3zt",
@@ -12,6 +12,13 @@
       "slug": "lives-de-ia",
       "url": "https://youtube.com/playlist?list=PL5FIAcrKghKZ3Pc1V4dNotyh_uJejn8sC",
       "videos": [
+        {
+          "id": "lb3LNg3SREU",
+          "title": "O Teu Tutor - Espetacular e Gratuito!",
+          "publishedAt": "2026-12-09T19:00:04+00:00",
+          "thumbnail": "https://i.ytimg.com/vi/lb3LNg3SREU/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=lb3LNg3SREU"
+        },
         {
           "id": "Nu5STik_PNA",
           "title": "Caricaturas Gratuitas!",
@@ -109,13 +116,6 @@
           "publishedAt": "2026-05-20T18:30:06+00:00",
           "thumbnail": "https://i.ytimg.com/vi/2tiNu9bHa0k/hqdefault.jpg",
           "url": "https://www.youtube.com/watch?v=2tiNu9bHa0k"
-        },
-        {
-          "id": "byyf-QUFP3I",
-          "title": "Como Editar Imagens e Texto no Canva? - Live 22",
-          "publishedAt": "2026-05-18T20:56:06+00:00",
-          "thumbnail": "https://i.ytimg.com/vi/byyf-QUFP3I/hqdefault.jpg",
-          "url": "https://www.youtube.com/watch?v=byyf-QUFP3I"
         }
       ]
     },
@@ -125,6 +125,13 @@
       "slug": "uso-inteligente-de-ia",
       "url": "https://youtube.com/playlist?list=PL5FIAcrKghKZ4rNcGt5yGAI4xfQ9c0L5l",
       "videos": [
+        {
+          "id": "lb3LNg3SREU",
+          "title": "O Teu Tutor - Espetacular e Gratuito!",
+          "publishedAt": "2026-12-09T19:00:04+00:00",
+          "thumbnail": "https://i.ytimg.com/vi/lb3LNg3SREU/hqdefault.jpg",
+          "url": "https://www.youtube.com/watch?v=lb3LNg3SREU"
+        },
         {
           "id": "juTEpBH3OIE",
           "title": "Crie Simuladores e Jogos Gratuitamente!",
