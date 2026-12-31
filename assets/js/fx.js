@@ -174,15 +174,25 @@
       node.connect(ctx.destination);
       src.start(t); src.stop(t + dur + .02);
     }
+    /* "tling" suave, tipo sininho de vidro */
+    let lastTling = 0;
     function zap() {
-      if (!soundOn || !ctx || ctx.state !== 'running') return;
+      if (!soundOn || !ctx) return;
+      if (ctx.state !== 'running') { ctx.resume().then(() => { if (ctx.state === 'running') zap(); }).catch(() => {}); return; }
+      const now = performance.now(); if (now - lastTling < 120) return; lastTling = now;
       const t = ctx.currentTime;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(1500, t + .12);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + .18);
-      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .2);
-      setTimeout(() => whoosh(.7), 10);
+      const f = 1567.98; // sempre o mesmo sininho (sol)
+      const out = ctx.createGain(); out.gain.value = 1;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6000;
+      out.connect(lp).connect(ctx.destination);
+      [[1, .06, 1.1], [2.76, .018, .45], [5.4, .006, .22]].forEach(([mult, vol, dec]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f * mult;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + .006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+        o.connect(g).connect(out); o.start(t); o.stop(t + dec + .05);
+      });
     }
 
     /* som pequenino de teclado enquanto os títulos se escrevem */
@@ -198,7 +208,7 @@
       src.connect(hp).connect(g).connect(ctx.destination);
       src.start(t, Math.random() * .5); src.stop(t + .05);
     };
-    softWhoosh = () => whoosh(.3);
+    softWhoosh = () => {};
     /* whoosh + luz só quando se clica em alguma coisa */
     const CLICK_SEL = 'a, button, summary, .chip, .tab-btn, ' + CARD_SEL;
     document.addEventListener('click', e => {
@@ -214,7 +224,7 @@
     b.type = 'button'; b.className = 'fx-sound';
     const paint = () => { b.setAttribute('aria-pressed', String(soundOn)); b.innerHTML = (soundOn ? '🔊' : '🔇') + '<span>' + (soundOn ? 'Som ligado' : 'Som desligado') + '</span>'; b.title = soundOn ? 'Desligar os sons' : 'Ligar os sons'; };
     paint();
-    b.addEventListener('click', () => { soundOn = !soundOn; try { localStorage.setItem('tfy-sound', soundOn ? 'on' : 'off'); } catch (e) {} paint(); unlock(); if (soundOn) setTimeout(() => whoosh(1), 30); });
+    b.addEventListener('click', () => { soundOn = !soundOn; try { localStorage.setItem('tfy-sound', soundOn ? 'on' : 'off'); } catch (e) {} paint(); unlock(); if (soundOn) setTimeout(zap, 30); });
     document.body.appendChild(b);
   });
 })();
