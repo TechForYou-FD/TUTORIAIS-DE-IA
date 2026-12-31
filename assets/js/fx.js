@@ -12,6 +12,7 @@
   function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
 
   let softWhoosh = () => {};
+  let keyTick = () => {};
   ready(() => {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', '#040a1f');
@@ -36,6 +37,28 @@
     circ.className = 'fx-circuit';
     circ.innerHTML = svg;
     document.body.prepend(circ);
+
+    /* ondas de azul mais claro que se mexem ao descer a página */
+    const waves = document.createElement('div');
+    waves.className = 'fx-waves'; waves.setAttribute('aria-hidden', 'true');
+    const wave = (y, a, c, o) => `<path d="M0 ${y} C 360 ${y - a}, 720 ${y + a}, 1440 ${y} S 2520 ${y - a}, 2880 ${y} V 1400 H 0 Z" fill="${c}" fill-opacity="${o}"/>`;
+    waves.innerHTML = [
+      ['w1', 520, 90, '#2b7fff', .10],
+      ['w2', 700, 120, '#3d8bff', .08],
+      ['w3', 900, 80, '#5aa8ff', .07]
+    ].map(([k, y, a, c, o]) => `<svg class="${k}" viewBox="0 0 2880 1400" preserveAspectRatio="none">${wave(y, a, c, o)}</svg>`).join('');
+    document.body.prepend(waves);
+    let wraf = 0;
+    const moveWaves = () => {
+      wraf = 0;
+      const y = scrollY;
+      waves.style.setProperty('--s1', (-(y * .12) % 1440) + 'px');
+      waves.style.setProperty('--s2', (-(y * .22) % 1440) + 'px');
+      waves.style.setProperty('--s3', (-(y * .34) % 1440) + 'px');
+      waves.style.setProperty('--v', Math.sin(y / 600) * 30 + 'px');
+    };
+    addEventListener('scroll', () => { if (!wraf) wraf = requestAnimationFrame(moveWaves); }, { passive: true });
+    moveWaves();
 
     /* luz que segue o rato */
     if (finePointer && !reduced) {
@@ -67,13 +90,15 @@
       let pi = 0, ci = 0;
       const place = () => { const n = parts[pi][0]; n.parentNode.insertBefore(caret, n.nextSibling); };
       place();
+      el.classList.add('fx-typing');
       const tick = () => {
         const [n, full] = parts[pi];
         ci++;
         n.nodeValue = full.slice(0, ci);
+        if (ci % 2 === 0 && full[ci - 1] !== ' ') keyTick();
         if (ci >= full.length) { pi++; ci = 0; if (pi < parts.length) place(); }
         if (pi < parts.length) setTimeout(tick, full[ci - 1] === ' ' ? speed * .5 : speed + Math.random() * speed * .6);
-        else { caret.classList.add('done'); el.style.minHeight = ''; setTimeout(() => { caret.remove(); el.removeAttribute('aria-label'); }, 3200); }
+        else { caret.classList.add('done'); el.classList.remove('fx-typing'); el.style.minHeight = ''; setTimeout(() => { caret.remove(); el.removeAttribute('aria-label'); }, 3200); }
       };
       setTimeout(tick, 120);
     }
@@ -160,22 +185,28 @@
       setTimeout(() => whoosh(.7), 10);
     }
 
-    softWhoosh = () => whoosh(.45);
-    const HOVER_SEL = 'a, button, summary, .chip, .tab-btn, ' + CARD_SEL;
-    document.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'mouse') return;
-      const el = e.target.closest(HOVER_SEL);
-      if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
-      whoosh(el.matches('a,button,summary,.chip,.tab-btn') ? .8 : 1);
-    });
-    document.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse') return;
-      const el = e.target.closest(HOVER_SEL);
-      if (el) setTimeout(() => whoosh(1), 0);
-    }, { passive: true });
+    /* som pequenino de teclado enquanto os títulos se escrevem */
+    let lastTick = 0;
+    keyTick = () => {
+      if (!soundOn || !ctx || ctx.state !== 'running') return;
+      const now = performance.now(); if (now - lastTick < 60) return; lastTick = now;
+      const t = ctx.currentTime;
+      const src = ctx.createBufferSource(); src.buffer = noise;
+      const hp = ctx.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 3200 + Math.random() * 1400; hp.Q.value = 2.5;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + .004); g.gain.exponentialRampToValueAtTime(0.0001, t + .045);
+      src.connect(hp).connect(g).connect(ctx.destination);
+      src.start(t, Math.random() * .5); src.stop(t + .05);
+    };
+    softWhoosh = () => whoosh(.3);
+    /* whoosh + luz só quando se clica em alguma coisa */
+    const CLICK_SEL = 'a, button, summary, .chip, .tab-btn, ' + CARD_SEL;
     document.addEventListener('click', e => {
-      const el = e.target.closest('.btn, .cta, .copy-btn, .btn-main, .btn-primary, .mini-copy, summary, .nav-drop-btn, .rdrop > button');
-      if (el) zap();
+      const el = e.target.closest(CLICK_SEL);
+      if (!el || el.classList.contains('fx-sound')) return;
+      zap();
+      el.classList.remove('fx-flash'); void el.offsetWidth; el.classList.add('fx-flash');
+      setTimeout(() => el.classList.remove('fx-flash'), 700);
     });
 
     /* botão para ligar/desligar o som */

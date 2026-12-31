@@ -12,7 +12,7 @@
  * run locally: `node scripts/fetch-videos.mjs`.
  */
 
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -114,6 +114,14 @@ function decodeXmlEntities(str) {
 async function main() {
   const playlists = [];
 
+  // Vídeos da última sincronização bem-sucedida: se o YouTube falhar ou
+  // devolver uma lista vazia, mantemos os anteriores em vez de apagar tudo.
+  let previous = {};
+  try {
+    const old = JSON.parse(await readFile(OUTPUT_PATH, 'utf-8'));
+    for (const p of old.playlists || []) previous[p.id] = p.videos || [];
+  } catch {}
+
   for (const playlist of PLAYLISTS) {
     let videos = [];
     try {
@@ -121,6 +129,10 @@ async function main() {
       console.log(`[fetch-videos] ${playlist.title}: ${videos.length} vídeos (${API_KEY ? 'API' : 'RSS'})`);
     } catch (err) {
       console.error(`[fetch-videos] Falha ao obter "${playlist.title}":`, err.message);
+    }
+    if (videos.length === 0 && (previous[playlist.id] || []).length > 0) {
+      console.warn(`[fetch-videos] ${playlist.title}: sem resultados, a manter os ${previous[playlist.id].length} vídeos anteriores.`);
+      videos = previous[playlist.id];
     }
     playlists.push({
       id: playlist.id,

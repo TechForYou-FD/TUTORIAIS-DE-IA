@@ -157,3 +157,40 @@ body:has(.dock) .fx-sound{bottom:86px;}
   .res-go{display:none;}
   .res-card .new-badge{top:10px;right:10px;padding:3px 7px;font-size:.55rem;}
 }
+
+/* ===== v3: menos luz parada; luz só ao escrever títulos e ao clicar ===== */
+:root:root:root,:root:root[data-theme]{
+  --fx-glow:0 0 0 1px rgba(76,170,255,.12);
+  --fx-glow-hot:0 0 0 1px rgba(76,195,255,.5), 0 0 22px -8px rgba(43,127,255,.55), 0 14px 30px -20px #000;
+}
+.section-num,.aspect-num,.howto-n,.mark,.brand-mark,.tutorial-icon,.risk .plus,.step-n,.group-ico,.video-play,.howto-card .howto-n,.res-ico{animation:none !important;}
+.res-ico{box-shadow:none;}
+.btn-main::after,.btn-primary::after,.top-nav a.cta::after,.copy-btn::after{animation:none !important;display:none;}
+.btn-main,.btn-primary,.top-nav a.cta,.copy-btn{box-shadow:0 0 0 1px rgba(120,190,255,.4) inset,0 8px 20px -14px rgba(31,107,255,.9) !important;}
+.btn-main:hover,.btn-primary:hover,.top-nav a.cta:hover,.copy-btn:hover{box-shadow:0 0 0 1px rgba(160,215,255,.6) inset,0 0 20px -4px rgba(76,195,255,.7) !important;}
+.fx-circuit{opacity:.4;}
+.fx-circuit .pulse{filter:none;opacity:.6;}
+.fx-circuit .node{filter:none;animation:none;opacity:.35;}
+.fx-spot.on{opacity:.5 !important;}
+.new-badge{box-shadow:none;animation:fxBadge2 2.8s ease-in-out infinite;}
+@keyframes fxBadge2{0%,100%{opacity:1;}50%{opacity:.6;}}
+.rules li::before{box-shadow:none;}
+
+/* título a acender só enquanto está a ser escrito */
+h1,h2{transition:text-shadow .8s ease,filter .8s ease;}
+h1.fx-typing,h2.fx-typing{filter:drop-shadow(0 0 14px rgba(255,190,80,.55)) drop-shadow(0 0 30px rgba(61,139,255,.35));}
+
+/* flash de luz ao clicar */
+.fx-flash{animation:fxFlash .65s ease-out;}
+@keyframes fxFlash{0%{box-shadow:0 0 0 0 rgba(120,210,255,.9),0 0 0 0 rgba(76,195,255,.7);}40%{box-shadow:0 0 0 3px rgba(120,210,255,.75),0 0 34px 8px rgba(76,195,255,.6);}100%{box-shadow:0 0 0 10px rgba(120,210,255,0),0 0 40px 14px rgba(76,195,255,0);}}
+
+/* ondas azuis ao fundo */
+.fx-waves{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+.fx-waves svg{position:absolute;left:0;bottom:-10vh;width:200%;height:90vh;will-change:transform;}
+.fx-waves .w1{transform:translate3d(var(--s1,0),calc(var(--v,0px) * -1),0);animation:fxDrift 26s ease-in-out infinite alternate;}
+.fx-waves .w2{transform:translate3d(var(--s2,0),var(--v,0px),0);bottom:-18vh;}
+.fx-waves .w3{transform:translate3d(var(--s3,0),0,0);bottom:-26vh;}
+@keyframes fxDrift{to{margin-left:-180px;}}
+.hero{padding-bottom:8px !important;}
+.res-section{padding-top:8px !important;}
+@media(max-width:760px){.controls{position:static !important;}}
