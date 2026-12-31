@@ -11,6 +11,7 @@
 
   function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
 
+  let softWhoosh = () => {};
   ready(() => {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', '#040a1f');
@@ -78,16 +79,21 @@
     }
 
     const heads = [...document.querySelectorAll('main h1, .hero h1, main h2, section h2')].filter((h, i, a) => a.indexOf(h) === i && !h.closest('.gate-card'));
-    if (!reduced && 'IntersectionObserver' in window) {
+    const isShown = el => { if (!el.offsetParent && getComputedStyle(el).position !== 'fixed') return false; let n = el; while (n && n !== document.body) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < .6) return false; n = n.parentElement; } return true; };
+    const startWhenShown = (el, tries = 0) => {
+      if (isShown(el) || tries > 40) { softWhoosh(); typewrite(el, el.tagName === 'H1' ? 60 : 42); }
+      else setTimeout(() => startWhenShown(el, tries + 1), 120);
+    };
+    if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { io.unobserve(e.target); typewrite(e.target, e.target.tagName === 'H1' ? 38 : 24); }
-      }), { threshold: .4 });
+        if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => startWhenShown(e.target), 250); }
+      }), { threshold: .5 });
       heads.forEach(h => io.observe(h));
     }
 
     /* ---------- entrada dos cartões ao fazer scroll ---------- */
-    const CARD_SEL = '.card,.ccard,.topic,.risk,.plat,.help,.signal,.aspect,.tool-card,.howto-card,.hc,.demo-card,.step,.think-item,.compare-col,.worked,.video-card,.tutorial-card,.rules li,.quick-link,.idx,.steps li';
-    if (!reduced && 'IntersectionObserver' in window) {
+    const CARD_SEL = '.res-card,.card,.ccard,.topic,.risk,.plat,.help,.signal,.aspect,.tool-card,.howto-card,.hc,.demo-card,.step,.think-item,.compare-col,.worked,.video-card,.tutorial-card,.rules li,.quick-link,.idx,.steps li';
+    if ('IntersectionObserver' in window) {
       const rio = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('fx-in'); rio.unobserve(e.target); }
       }), { threshold: .08, rootMargin: '0px 0px -40px 0px' });
@@ -124,7 +130,8 @@
     ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, unlock, { passive: true, capture: true }));
 
     function whoosh(strength = 1) {
-      if (!soundOn || !ctx || ctx.state !== 'running') return;
+      if (!soundOn || !ctx) return;
+      if (ctx.state !== 'running') { ctx.resume().then(() => { if (ctx.state === 'running') whoosh(strength); }).catch(() => {}); return; }
       const now = performance.now();
       if (now - last < 110) return;
       last = now;
@@ -153,6 +160,7 @@
       setTimeout(() => whoosh(.7), 10);
     }
 
+    softWhoosh = () => whoosh(.45);
     const HOVER_SEL = 'a, button, summary, .chip, .tab-btn, ' + CARD_SEL;
     document.addEventListener('pointerover', e => {
       if (e.pointerType !== 'mouse') return;
@@ -160,6 +168,11 @@
       if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
       whoosh(el.matches('a,button,summary,.chip,.tab-btn') ? .8 : 1);
     });
+    document.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') return;
+      const el = e.target.closest(HOVER_SEL);
+      if (el) setTimeout(() => whoosh(1), 0);
+    }, { passive: true });
     document.addEventListener('click', e => {
       const el = e.target.closest('.btn, .cta, .copy-btn, .btn-main, .btn-primary, .mini-copy, summary, .nav-drop-btn, .rdrop > button');
       if (el) zap();

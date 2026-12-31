@@ -62,11 +62,11 @@ strong{color:inherit;}
 @keyframes fxFade{to{opacity:0;width:0;margin:0;}}
 
 /* ---------- cartões com luz azul à volta ---------- */
-.card,.ccard,.topic,.risk,.plat,.help,.signal,.aspect,.tool-card,.howto-card,.hc,.demo-card,.step,.think-item,.compare-col,.worked,.idx,.video-card,.tutorial-card,.about-card,.rules li,.quick-link,.tab-btn,.chip,.example,.signup-card,.panel .playlist-meta{
+.res-card,.card,.ccard,.topic,.risk,.plat,.help,.signal,.aspect,.tool-card,.howto-card,.hc,.demo-card,.step,.think-item,.compare-col,.worked,.idx,.video-card,.tutorial-card,.about-card,.rules li,.quick-link,.tab-btn,.chip,.example,.signup-card,.panel .playlist-meta{
   box-shadow:var(--fx-glow);
   transition:transform .35s cubic-bezier(.16,.84,.44,1),box-shadow .35s cubic-bezier(.16,.84,.44,1),border-color .35s cubic-bezier(.16,.84,.44,1),background .35s;
 }
-.card:hover,.ccard:hover,.topic:hover,.risk:hover,.plat:hover,.help:hover,.signal:hover,.aspect:hover,.tool-card:hover,.howto-card:hover,.hc:hover,.demo-card:hover,.step:hover,.think-item:hover,.compare-col:hover,.worked:hover,.video-card:hover,.tutorial-card:hover,.rules li:hover,.quick-link:hover{
+.res-card:hover,.card:hover,.ccard:hover,.topic:hover,.risk:hover,.plat:hover,.help:hover,.signal:hover,.aspect:hover,.tool-card:hover,.howto-card:hover,.hc:hover,.demo-card:hover,.step:hover,.think-item:hover,.compare-col:hover,.worked:hover,.video-card:hover,.tutorial-card:hover,.rules li:hover,.quick-link:hover{
   border-color:rgba(76,195,255,.7) !important;
   box-shadow:var(--fx-glow-hot) !important;
   transform:translateY(-4px);
@@ -127,3 +127,33 @@ body:has(.dock) .fx-sound{bottom:86px;}
 }
 
 @media (max-width:480px){.top-nav a.cta{display:none;}.top-in{gap:10px;}}
+
+/* ---------- selo NOVO e ícones do menu ---------- */
+.new-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font:800 .66rem/1 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#bfe6ff;background:rgba(43,127,255,.18);border:1px solid rgba(76,195,255,.6);box-shadow:0 0 14px -2px rgba(76,195,255,.7);animation:fxBadge 2.4s ease-in-out infinite;}
+.new-badge.sm{padding:3px 7px;font-size:.58rem;margin-left:6px;vertical-align:1px;}
+@keyframes fxBadge{0%,100%{box-shadow:0 0 10px -4px rgba(76,195,255,.6);}50%{box-shadow:0 0 18px 0 rgba(76,195,255,.95);}}
+.mi{display:inline-block;width:1.4em;text-align:center;margin-right:4px;filter:drop-shadow(0 0 5px rgba(76,195,255,.55));transition:transform .25s;}
+.rdrop-menu a:hover .mi,.nav-drop-menu a:hover .mi{transform:scale(1.25) rotate(-8deg);}
+
+/* ---------- secção Recursos gratuitos (página principal) ---------- */
+.res-section{padding:30px 0 70px;position:relative;}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;}
+.res-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 22px 18px;background:linear-gradient(160deg,rgba(16,34,77,.95),rgba(9,22,52,.95));border:1px solid var(--border);border-radius:18px;overflow:hidden;}
+.res-card::before{content:"";position:absolute;inset:-1px;background:radial-gradient(400px 160px at 0% 0%,rgba(76,195,255,.18),transparent 60%);pointer-events:none;}
+.res-card .new-badge{position:absolute;top:16px;right:16px;}
+.res-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;font-size:1.55rem;background:rgba(43,127,255,.16);border:1px solid rgba(76,195,255,.45);box-shadow:0 0 18px -6px rgba(76,195,255,.8);transition:transform .35s,box-shadow .35s,background .35s;animation:fxBreath 4s ease-in-out infinite;}
+.res-card:hover .res-ico{transform:scale(1.14) rotate(-6deg);background:rgba(43,127,255,.32);box-shadow:0 0 0 2px rgba(76,195,255,.8),0 0 30px 4px rgba(76,195,255,.75);}
+.res-card h3{margin:6px 0 0;font-size:1.08rem;color:var(--gold);font-family:'Bricolage Grotesque',sans-serif;}
+.res-card p{margin:0;font-size:.9rem;color:var(--text-muted,var(--muted));flex:1;}
+.res-go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:.84rem;font-weight:700;color:var(--fx-cyan);}
+.res-go svg{transition:transform .25s;}
+.res-card:hover .res-go svg{transform:translateX(5px);}
+@media (max-width:560px){
+  .res-grid{grid-template-columns:1fr 1fr;gap:12px;}
+  .res-card{padding:16px 14px 14px;}
+  .res-ico{width:44px;height:44px;font-size:1.3rem;border-radius:13px;}
+  .res-card h3{font-size:.95rem;}
+  .res-card p{font-size:.8rem;}
+  .res-go{display:none;}
+  .res-card .new-badge{top:10px;right:10px;padding:3px 7px;font-size:.55rem;}
+}

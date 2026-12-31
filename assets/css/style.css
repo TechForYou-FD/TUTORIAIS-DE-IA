@@ -308,7 +308,7 @@ section{padding:88px 0;position:relative;}
   .main-nav a{padding:12px 8px;border-radius:8px;}
   .nav-toggle{display:flex;}
   .nav-drop-btn{padding:12px 8px;border-radius:8px;width:100%;justify-content:flex-start;}
-  .nav-drop-menu{position:static;opacity:1;transform:none;pointer-events:auto;background:none;border:0;box-shadow:none;padding:0 0 0 14px;min-width:0;}
+  .nav-drop-menu{position:static;opacity:1;transform:none;pointer-events:inherit;background:none;border:0;box-shadow:none;padding:0 0 0 14px;min-width:0;}
   .header-actions .btn-primary span{display:none;}
   .header-actions .btn-primary{padding:11px;}
   .hero{padding:56px 0 56px;}
