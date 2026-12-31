@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segurança Digital — TechForYou</title>
+<meta name="description" content="Guia de segurança digital para professores e famílias: phishing, burlas no WhatsApp, roubo de contas no Instagram e Facebook, deepfakes, definições de segurança, regras de ouro e onde pedir ajuda em Portugal.">
+<meta name="theme-color" content="#071130">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#071130; --bg-2:#0b1c48; --surface:#102254; --surface-2:#172c66;
+  --border:rgba(130,170,255,.20); --border-strong:rgba(130,170,255,.38);
+  --text:#eef3ff; --muted:#a6b6de; --faint:#6f80ad;
+  --blue:#5aa2ff; --violet:#8a63ff; --pink:#e0247d; --gold:#ffc24d; --green:#3ddc97;
+  --grad:linear-gradient(135deg,#5aa2ff 0%,#8a63ff 48%,#e0247d 100%);
+  --divider:linear-gradient(90deg,transparent,rgba(90,162,255,.5) 20%,rgba(224,36,125,.5) 80%,transparent);
+  --r:18px; --ease:cubic-bezier(.16,.84,.44,1); --fast:.18s; --dur:.45s;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:1.14;margin:0 0 .5em;letter-spacing:-.015em;text-wrap:balance;}
+p{margin:0 0 1em;color:var(--muted);}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+img{max-width:100%;display:block;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+::selection{background:var(--pink);color:#fff;}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}}
+
+.bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.32;}
+.b1{width:540px;height:540px;background:var(--blue);top:-200px;left:-140px;animation:f1 24s ease-in-out infinite;}
+.b2{width:480px;height:480px;background:var(--pink);top:12%;right:-180px;animation:f2 28s ease-in-out infinite;}
+.b3{width:420px;height:420px;background:var(--violet);bottom:-180px;left:32%;animation:f3 32s ease-in-out infinite;}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,80px) scale(1.15);}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-70px,60px) scale(1.1);}}
+@keyframes f3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(50px,-40px) scale(1.2);}}
+.veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,transparent 0%,var(--bg) 82%);}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease),border-color var(--fast) var(--ease);}
+.btn svg{transition:transform var(--fast) var(--ease);flex-shrink:0;}
+.btn:hover{transform:translateY(-3px);}
+.btn:active{transform:translateY(-1px) scale(.98);}
+.btn-main{background:var(--grad);color:#fff;box-shadow:0 14px 32px -12px rgba(224,36,125,.6);}
+.btn-main:hover{box-shadow:0 22px 46px -14px rgba(224,36,125,.75);}
+.btn-soft{background:var(--surface);color:var(--text);border:1px solid var(--border);}
+.btn-soft:hover{border-color:var(--border-strong);}
+
+.top{position:sticky;top:0;z-index:60;border-bottom:1px solid transparent;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease);}
+.top.stuck{background:rgba(7,17,48,.82);backdrop-filter:blur(16px) saturate(140%);border-color:var(--border);}
+.top-in{display:flex;align-items:center;gap:16px;height:70px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;font-size:.76rem;font-weight:800;transition:transform var(--fast) var(--ease);}
+.brand:hover .mark{transform:rotate(-8deg) scale(1.07);}
+.brand em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.top-nav{margin-left:auto;display:flex;gap:6px;align-items:center;}
+.top-nav a{padding:9px 15px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease),background var(--fast) var(--ease);}
+.top-nav a:hover{color:var(--text);background:var(--surface);}
+.top-nav a.cta{background:var(--grad);color:#fff;}
+.top-nav a.cta:hover{transform:translateY(-2px);}
+@media(max-width:720px){.top-nav a.hide-sm{display:none;}}
+
+.hero{padding:56px 0 30px;}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:15px;}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(224,36,125,.22);}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);color:var(--gold);max-width:20ch;}
+.hero p.lede{font-size:1.1rem;max-width:66ch;}
+
+.idx{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin:28px 0 8px;}
+.idx-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
+.idx-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;}
+.idx-list a{display:block;padding:6px 0;font-size:.92rem;font-weight:500;color:var(--text);border-bottom:1px dashed transparent;transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease);}
+.idx-list a:hover{color:var(--blue);border-color:var(--border-strong);}
+@media(max-width:640px){.idx-list{grid-template-columns:1fr;}}
+
+.section{padding:44px 0;border-top:1px solid var(--border);}
+.section:first-of-type{border-top:none;}
+.section-head{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.section-num{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.92rem;color:var(--bg);background:var(--grad);width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section h2{font-size:1.45rem;margin:0;display:flex;align-items:center;gap:10px;color:var(--text);}
+.section-lede{max-width:70ch;}
+
+.aspect{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin:16px 0;}
+.aspect-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.aspect-num{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center;}
+.aspect-head h3{margin:0;font-size:1.05rem;color:var(--text);}
+.aspect-desc{margin:0 0 10px;font-size:.92rem;}
+.example{background:rgba(7,17,48,.55);border:1px dashed var(--border-strong);border-radius:12px;padding:14px 18px;margin-top:10px;}
+.example-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 6px;}
+.example p{margin:0 0 6px;font-size:.9rem;color:var(--text);}
+.example p:last-child{margin-bottom:0;}
+
+.tip,.warn,.ok{margin:18px 0;padding:14px 18px;border-radius:12px;font-size:.9rem;color:var(--text);display:flex;gap:10px;align-items:flex-start;}
+.tip{background:rgba(90,162,255,.1);border:1px solid rgba(90,162,255,.32);}
+.warn{background:rgba(255,194,77,.1);border:1px solid rgba(255,194,77,.32);}
+.ok{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.32);}
+.tip b,.warn b,.ok b{color:var(--gold);}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;}
+.compare-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;}
+.compare-col h4{margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;}
+.compare-col.good h4{color:var(--green);}
+.compare-col.bad h4{color:var(--pink);}
+.compare-col ul{list-style:none;margin:0;padding:0;}
+.compare-col li{padding:9px 0;border-bottom:1px solid var(--border);font-size:.88rem;color:var(--text);}
+.compare-col li:last-child{border-bottom:none;}
+@media(max-width:720px){.compare{grid-template-columns:1fr;}}
+
+.steps{list-style:none;margin:22px 0;padding:0;position:relative;}
+.steps::before{content:"";position:absolute;left:16px;top:6px;bottom:6px;width:1px;background:var(--border-strong);}
+.steps li{display:flex;gap:16px;padding:10px 0;position:relative;}
+.step-n{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.8rem;color:var(--blue);position:relative;z-index:1;}
+.steps li>div{padding-top:6px;font-size:.94rem;color:var(--text);}
+.steps li>div strong{color:var(--text);}
+
+.worked{background:var(--surface);border:1px solid var(--border-strong);border-left:3px solid var(--violet);border-radius:12px;padding:18px 22px;margin:20px 0;}
+.worked h4{margin:0 0 10px;font-size:.92rem;color:var(--text);display:flex;align-items:center;gap:8px;}
+.worked dt{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.82rem;color:var(--blue);margin-top:10px;}
+.worked dt:first-of-type{margin-top:0;}
+.worked dd{margin:2px 0 0;font-size:.9rem;color:var(--muted);}
+.worked .concl{margin-top:12px;font-size:.86rem;color:var(--faint);}
+
+.checklist{list-style:none;margin:18px 0;padding:0;}
+.checklist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.94rem;color:var(--text);}
+.checklist li:last-child{border-bottom:none;}
+.checklist li::before{content:"☐";color:var(--blue);flex-shrink:0;}
+
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0;}
+.tool-card{padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.tool-card h4{margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-size:.95rem;color:var(--text);}
+.tool-card p{margin:0;font-size:.85rem;color:var(--muted);}
+
+.biblio{list-style:decimal;margin:18px 0;padding-left:22px;}
+.biblio li{padding:9px 0 9px 6px;border-bottom:1px solid var(--border);font-size:.92rem;color:var(--text);}
+.biblio li:last-child{border-bottom:none;}
+.biblio li::marker{color:var(--blue);font-weight:700;}
+.biblio a{color:var(--blue);text-decoration:underline;text-underline-offset:2px;}
+
+footer{border-top:1px solid var(--border);padding:40px 0;}
+.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap;}
+.foot-links a{font-size:.88rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease);}
+.foot-links a:hover{color:var(--blue);}
+.foot-copy{width:100%;font-size:.78rem;color:var(--faint);border-top:1px solid var(--border);padding-top:18px;margin:6px 0 0;}
+
+/* menu Recursos */
+.rdrop{position:relative;}
+.rdrop>button{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease),background var(--fast) var(--ease);white-space:nowrap;}
+.rdrop>button:hover,.rdrop.open>button,.rdrop>button.is-current{color:var(--text);background:var(--surface);}
+.rdrop>button svg{transition:transform var(--fast) var(--ease);}
+.rdrop.open>button svg{transform:rotate(180deg);}
+.rdrop-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:240px;display:flex;flex-direction:column;gap:2px;padding:8px;background:#0d1d4d;border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 24px 50px -20px #000;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease);z-index:80;}
+.rdrop.open .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}
+@media(hover:hover){.rdrop:hover .rdrop-menu,.rdrop:focus-within .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}}
+.rdrop-menu a{padding:10px 14px!important;border-radius:10px!important;font-size:.9rem;font-weight:600;color:var(--muted)!important;background:none!important;white-space:nowrap;}
+.rdrop-menu a:hover,.rdrop-menu a[aria-current]{color:var(--text)!important;background:var(--surface)!important;}
+.top-nav a{white-space:nowrap;}
+
+/* sinais */
+.signals{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:22px 0 6px;}
+.signal{padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.signal h3{margin:0 0 4px;font-size:1rem;color:var(--text);display:flex;gap:8px;align-items:center;}
+.signal p{margin:0;font-size:.88rem;}
+
+/* perigos */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px;}
+.chip{padding:8px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:.85rem;font-weight:600;color:var(--muted);transition:transform var(--fast) var(--ease),color var(--fast) var(--ease),border-color var(--fast) var(--ease);}
+.chip:hover{transform:translateY(-2px);color:var(--text);border-color:var(--border-strong);}
+.group-head{display:flex;align-items:center;gap:12px;margin:34px 0 6px;}
+.group-head h3{margin:0;font-size:1.2rem;color:var(--text);}
+.group-ico{font-size:1.4rem;}
+.group-lede{margin:0 0 14px;font-size:.92rem;}
+.risk{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin:10px 0;transition:border-color var(--fast) var(--ease);}
+.risk[open]{border-color:var(--border-strong);}
+.risk summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;}
+.risk summary::-webkit-details-marker{display:none;}
+.risk summary .plus{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;transition:transform var(--fast) var(--ease);margin-top:2px;}
+.risk summary .plus::after{content:'+';}
+.risk[open] summary .plus::after{content:'−';}
+.risk summary h4{margin:0 0 3px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.02rem;color:var(--text);}
+.risk summary p{margin:0;font-size:.9rem;}
+.risk-body{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px 18px 60px;}
+@media(max-width:720px){.risk-body{grid-template-columns:1fr;padding-left:20px;}}
+.risk-col h5{margin:0 0 8px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
+.risk-col.avoid h5{color:var(--green);}
+.risk-col.did h5{color:#ff8fc2;}
+.risk-col ul{margin:0;padding-left:18px;}
+.risk-col li{font-size:.88rem;color:var(--text);padding:3px 0;}
+.expand-all{margin-left:auto;font-size:.82rem;font-weight:700;color:var(--blue);}
+
+/* plataformas */
+.plat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:22px 0;}
+.plat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;}
+.plat h3{margin:0 0 12px;font-size:1.1rem;color:var(--text);}
+.plat dl{margin:0;}
+.plat dt{font-weight:700;font-size:.86rem;color:var(--blue);margin-top:10px;}
+.plat dt:first-child{margin-top:0;}
+.plat dd{margin:2px 0 0;font-size:.86rem;color:var(--muted);}
+
+/* regras de ouro */
+.rules{list-style:none;margin:22px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;counter-reset:r;}
+.rules li{counter-increment:r;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.rules li::before{content:counter(r);flex-shrink:0;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ffc24d,#ff9a3d);color:#071130;display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.85rem;}
+.rules b{display:block;color:var(--text);font-size:.95rem;}
+.rules span{font-size:.86rem;color:var(--muted);}
+
+/* ajuda */
+.help-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:18px 0;}
+.help{padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.help h4{margin:0 0 4px;font-size:.92rem;color:var(--text);font-family:'Bricolage Grotesque',sans-serif;}
+.help .num{display:block;font-family:'JetBrains Mono',monospace;font-size:1.05rem;color:var(--gold);margin-bottom:4px;word-break:break-word;}
+.help p{margin:0;font-size:.85rem;}
+
+/* tópicos (ética) */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:22px 0;}
+.topic{padding:20px 22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);border-top:3px solid var(--violet);transition:transform var(--fast) var(--ease),border-color var(--fast) var(--ease);}
+.topic:hover{transform:translateY(-3px);border-color:var(--border-strong);}
+.topic h3{margin:0 0 4px;font-size:1.06rem;color:var(--text);}
+.topic .sub{margin:0 0 10px;font-size:.86rem;font-weight:700;color:var(--blue);}
+.topic p:last-child{margin:0;font-size:.9rem;}
+.topics.pt .topic{border-top-color:var(--green);}
+.updated{display:inline-block;margin-top:6px;font-size:.8rem;color:var(--faint);}
+
+/* menu Recursos */
+.rdrop{position:relative;}
+.rdrop>button{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease),background var(--fast) var(--ease);white-space:nowrap;}
+.rdrop>button:hover,.rdrop.open>button,.rdrop>button.is-current{color:var(--text);background:var(--surface);}
+.rdrop>button svg{transition:transform var(--fast) var(--ease);}
+.rdrop.open>button svg{transform:rotate(180deg);}
+.rdrop-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:240px;display:flex;flex-direction:column;gap:2px;padding:8px;background:#0d1d4d;border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 24px 50px -20px #000;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease);z-index:80;}
+.rdrop.open .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}
+@media(hover:hover){.rdrop:hover .rdrop-menu,.rdrop:focus-within .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}}
+.rdrop-menu a{padding:10px 14px!important;border-radius:10px!important;font-size:.9rem;font-weight:600;color:var(--muted)!important;background:none!important;white-space:nowrap;}
+.rdrop-menu a:hover,.rdrop-menu a[aria-current]{color:var(--text)!important;background:var(--surface)!important;}
+.top-nav a{white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <span class="veil"></span>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="mark">TF</span><span>Tech<em>For</em>You</span></a>
+    <nav class="top-nav">
+      <a href="index.html" class="hide-sm">Vídeos</a>
+      <a href="index.html#tutoriais" class="hide-sm">Tutoriais</a>
+      <div class="rdrop">
+        <button type="button" class="is-current" aria-haspopup="true" aria-expanded="false">Recursos <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="rdrop-menu">
+          <a href="prompts.html">Prompts para Professores</a>
+          <a href="prompts.html#codigos">Códigos do ChatGPT</a>
+          <a href="radar.html">Radar de Fontes</a>
+          <a href="seguranca.html" aria-current="page">Segurança Digital</a>
+          <a href="etica.html">Ética e IA no Ensino</a>
+        </div>
+      </div>
+      <a href="novidades.html" class="hide-sm">Novidades</a>
+      <a href="livro.html" class="cta">O livro</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">🛡️ Recursos · Segurança digital</p>
+      <h1>Segurança no WhatsApp, nas redes sociais e no email.</h1>
+      <p class="lede">
+        Um guia de consulta com os perigos mais comuns em Portugal, explicados em poucas palavras:
+        o que são, como os evitar e o que fazer se já aconteceu. Inclui as definições de segurança de cada
+        plataforma, as regras de ouro e onde pedir ajuda.
+      </p>
+      <span class="updated">Atualizado a 31 de dezembro de 2026 · 32 perigos explicados</span>
+    </div>
+  </section>
+  <div class="wrap">
+    <nav class="idx" aria-label="Índice">
+      <span class="idx-label">Nesta página</span>
+      <ol class="idx-list">
+        <li><a href="#sinais">01 · Os 6 sinais de uma burla</a></li>
+        <li><a href="#perigos">02 · 32 perigos e como os evitar</a></li>
+        <li><a href="#plataformas">03 · Definições por plataforma</a></li>
+        <li><a href="#regras">04 · Regras de ouro da segurança digital</a></li>
+        <li><a href="#ajuda">05 · Onde pedir ajuda em Portugal</a></li>
+        <li><a href="#fontes">06 · Fontes</a></li>
+      </ol>
+    </nav>
+    <section id="sinais" class="section">
+      <div class="section-head"><span class="section-num">01</span><h2>Os 6 sinais de uma burla</h2></div>
+      <p class="section-lede">Quase todas as burlas usam a mesma receita. Conhecer os ingredientes ajuda a reconhecer golpes novos.</p>
+      <div class="signals">
+        <div class="signal"><h3><span aria-hidden="true">⏰</span>Urgência</h3><p>“Tem de pagar hoje”, “a sua conta vai ser bloqueada”, “é só até à meia-noite”. A pressa serve para não pensar.</p></div>
+        <div class="signal"><h3><span aria-hidden="true">💶</span>Dinheiro ou códigos</h3><p>Qualquer pedido de transferência, MB Way, cartão-presente, palavra-passe ou código recebido por SMS.</p></div>
+        <div class="signal"><h3><span aria-hidden="true">📱</span>Número ou canal novo</h3><p>“Mudei de número”, “escreve-me aqui”, um perfil novo de alguém que já conhece.</p></div>
+        <div class="signal"><h3><span aria-hidden="true">🔗</span>Link ou anexo inesperado</h3><p>Uma ligação encurtada, um QR code colado por cima, um ficheiro .zip, .html ou .apk que não pediu.</p></div>
+        <div class="signal"><h3><span aria-hidden="true">😱</span>Emoção forte</h3><p>Medo, pena, culpa, vergonha ou euforia (“ganhou um prémio!”). Emoções fortes baixam a guarda.</p></div>
+        <div class="signal"><h3><span aria-hidden="true">🤫</span>Segredo</h3><p>“Não diga a ninguém”, “é só entre nós”. Quem age de boa-fé não precisa de segredo.</p></div>
+      </div>
+      <div class="tip">💡 <div>Se uma mensagem tem <b>dois ou mais</b> destes sinais, trate-a como burla até prova em contrário e confirme por outro canal escolhido por si.</div></div>
+    </section>
+    <section id="perigos" class="section">
+      <div class="section-head"><span class="section-num">02</span><h2>32 perigos e como os evitar</h2></div>
+      <p class="section-lede">Toque num perigo para ver como o evitar e o que fazer se já aconteceu.</p>
+      <div class="chips" style="align-items:center">
+        <a class="chip" href="#g-msg">✉️ Mensagens, chamadas e burlas <span style="opacity:.7">13</span></a>
+        <a class="chip" href="#g-contas">🔐 Roubo de contas <span style="opacity:.7">7</span></a>
+        <a class="chip" href="#g-ia">🤖 IA e conteúdos falsos <span style="opacity:.7">4</span></a>
+        <a class="chip" href="#g-apar">💻 Aparelhos e ligações <span style="opacity:.7">4</span></a>
+        <a class="chip" href="#g-jovens">🧒 Crianças e jovens <span style="opacity:.7">4</span></a>
+        <button class="expand-all" type="button" id="expand-all">Abrir todos</button>
+      </div>
+      <div class="group-head" id="g-msg"><span class="group-ico" aria-hidden="true">✉️</span><h3>Mensagens, chamadas e burlas</h3></div>
+      <p class="group-lede">Os golpes mais comuns: alguém finge ser quem não é para levar dinheiro ou dados.</p>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Phishing (email falso)</h4><p>Um email que imita um banco, os CTT, as Finanças, a Netflix ou a própria escola para o levar a clicar num link e escrever dados ou palavras-passe numa página falsa.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Verifique o endereço real do remetente, não apenas o nome que aparece.</li><li>Passe o rato por cima do link, sem clicar, e confirme o domínio que aparece no canto do ecrã.</li><li>Desconfie de faturas, encomendas ou “problemas na conta” que não esperava.</li><li>Entre sempre no site ou na app oficial escrevendo o endereço à mão, nunca pelo link do email.</li><li>Não abra anexos .zip, .html, .exe ou documentos que pedem para “ativar macros”.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se escreveu uma palavra-passe, altere-a de imediato nesse serviço e em todos onde a repetia.</li><li>Se deu dados bancários, ligue já para a linha 24 horas do seu banco.</li><li>Marque o email como phishing ou spam e reencaminhe-o para a entidade imitada.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Smishing (SMS falso)</h4><p>O mesmo golpe, mas por SMS: “a sua encomenda está retida”, “tem uma portagem em atraso”, “o seu cartão foi suspenso”, com um link para pagar uma pequena quantia.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Lembre-se: CTT, Via Verde, Finanças e bancos não pedem pagamentos por link em SMS.</li><li>Não responda nem clique. Confirme na app ou no site oficial.</li><li>Desconfie de SMS que aparecem na mesma conversa de mensagens verdadeiras do banco: o remetente pode ser falsificado.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se pagou ou deu dados do cartão, peça ao banco o cancelamento do cartão.</li><li>Apague a mensagem depois de fazer uma captura de ecrã como prova.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Vishing (chamada falsa)</h4><p>Uma chamada de alguém que diz ser do banco, da polícia, da operadora ou da “Microsoft”, e que pede códigos, acesso ao computador ou uma transferência “para uma conta segura”.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Desligue e ligue de volta para o número oficial que está no cartão ou no site, nunca para o número que lhe derem.</li><li>Nunca diga códigos recebidos por SMS: o seu banco nunca os pede ao telefone.</li><li>Nenhuma polícia ou banco pede para mover dinheiro para uma “conta segura”.</li><li>Não instale programas de acesso remoto (AnyDesk, TeamViewer) a pedido de quem lhe liga.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se deu códigos ou acesso, ligue ao banco e desligue o computador da internet.</li><li>Desinstale o programa de acesso remoto e altere as palavras-passe a partir de outro aparelho.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Spoofing (remetente ou número falsificado)</h4><p>Técnica usada nas burlas anteriores: o número de telefone, o nome do SMS ou o endereço de email aparecem como os verdadeiros, mas não são.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Não confie num contacto só porque o número ou o nome “batem certo”.</li><li>Confirme sempre por um segundo canal que seja escolhido por si.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Trate a mensagem ou chamada como burla e siga os passos acima.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>“Olá pai, olá mãe”</h4><p>Alguém escreve no WhatsApp a dizer que é o seu filho, filha ou outro familiar, que mudou de número ou partiu o telemóvel, e pede dinheiro com urgência.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Ligue para o número antigo que já tinha guardado antes de fazer qualquer coisa.</li><li>Combine em família uma palavra-código para pedidos de dinheiro.</li><li>Faça uma pergunta que só a pessoa verdadeira saberia responder.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se transferiu, contacte o banco de imediato para tentar travar a operação.</li><li>Guarde a conversa e apresente queixa na PSP, GNR, PJ ou Ministério Público.</li><li>Bloqueie e denuncie o número no WhatsApp.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Falsas entidades públicas</h4><p>Mensagens que fingem vir da Segurança Social, das Finanças, dos CTT, da EDP ou de uma câmara municipal, com “dívidas”, “reembolsos” ou “penhoras” a resolver por um link.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Consulte dívidas e reembolsos apenas no Portal das Finanças ou na Segurança Social Direta, entrando pelo seu próprio caminho.</li><li>Desconfie de remetentes como “Seg-Social” no WhatsApp: estas entidades não cobram por WhatsApp.</li><li>Desconfie de páginas com ar oficial mas com um endereço estranho.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se pagou uma referência Multibanco falsa, contacte o banco e apresente queixa.</li><li>Comunique a mensagem ao Ministério Público ou à polícia.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Quishing (QR code falso)</h4><p>Um QR code colado por cima do verdadeiro num parquímetro, num restaurante ou numa carta, que leva a uma página de pagamento falsa.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Antes de abrir, veja o endereço que a câmara mostra.</li><li>Desconfie de autocolantes colados por cima de outros.</li><li>Para pagar estacionamento, use a app oficial em vez do QR code.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se pagou, contacte o banco e avise o responsável pelo local.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Burla do MB Way em vendas online</h4><p>Quando vende algo no OLX, Vinted ou Marketplace, o “comprador” diz que já pagou e pede que vá ao Multibanco ou à app “confirmar” ou “associar” o MB Way. Na verdade está a dar-lhe acesso à sua conta.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Para receber dinheiro só precisa de dar o seu número de telemóvel. Não tem de fazer nada no Multibanco.</li><li>Nunca partilhe o código PIN do MB Way nem códigos de confirmação.</li><li>Confirme na sua app que o dinheiro entrou, antes de enviar o artigo.</li><li>Mantenha a conversa dentro da plataforma de vendas.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Ligue ao banco e peça para desassociar o MB Way do número do burlão.</li><li>Apresente queixa com as capturas de ecrã da conversa.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Falsos investimentos e criptomoedas</h4><p>Anúncios nas redes sociais, muitas vezes com caras de famosos criadas por IA, que prometem lucros rápidos e garantidos. Primeiro deixam levantar um pouco, depois pedem cada vez mais.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Desconfie de lucros garantidos: não existem.</li><li>Confirme no site da CMVM ou do Banco de Portugal se a entidade está autorizada.</li><li>Desconfie de “gestores de conta” que o contactam pelo WhatsApp ou Telegram.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Não pague “taxas” para levantar o dinheiro: é uma segunda burla.</li><li>Desconfie de quem promete recuperar o dinheiro perdido mediante pagamento.</li><li>Apresente queixa e informe a CMVM.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Burla romântica</h4><p>Uma relação que começa nas redes sociais ou em apps de encontros, com alguém que nunca pode fazer videochamada e que, mais cedo ou mais tarde, precisa de dinheiro para uma emergência.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Pesquise as fotografias do perfil com a pesquisa por imagem do Google.</li><li>Desconfie de quem evita videochamadas ou encontros.</li><li>Nunca envie dinheiro a quem não conhece pessoalmente.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Corte o contacto e não envie mais dinheiro.</li><li>Fale com alguém de confiança e apresente queixa; não há vergonha em ser enganado.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Falsos empregos e “tarefas pagas”</h4><p>Ofertas de trabalho a partir de casa para dar “gostos” em vídeos ou avaliar produtos. Pagam pequenas quantias no início e depois pedem um “depósito” para continuar.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Desconfie de empregos que pedem dinheiro para começar.</li><li>Desconfie de recrutadores que só falam por WhatsApp ou Telegram.</li><li>Nunca empreste a sua conta bancária para “receber pagamentos”: isso é crime.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Pare de pagar e guarde as provas.</li><li>Se deu dados pessoais, vigie as suas contas e avise o banco.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Falso suporte técnico</h4><p>Uma janela no ecrã a dizer que o computador está infetado, com um número para ligar, ou uma chamada da “Microsoft” ou da “Apple”.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Lembre-se: a Microsoft e a Apple não ligam a avisar de vírus.</li><li>Feche o separador ou o navegador. Se não fechar, reinicie o computador.</li><li>Nunca ligue para números que aparecem em janelas destas.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se deu acesso, desligue o computador da internet e peça ajuda a um técnico de confiança.</li><li>Altere as palavras-passe a partir de outro aparelho.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Falsos sorteios e passatempos</h4><p>Uma página ou perfil que imita uma marca conhecida e diz que ganhou um prémio. Para o receber tem de pagar os portes ou dar os dados do cartão.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Confirme no perfil oficial da marca (com o símbolo de verificado e milhares de seguidores antigos).</li><li>Desconfie de prémios por passatempos em que não participou.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se deu os dados do cartão, peça ao banco o cancelamento.</li></ul></div>
+        </div>
+      </details>
+      <div class="group-head" id="g-contas"><span class="group-ico" aria-hidden="true">🔐</span><h3>Roubo de contas</h3></div>
+      <p class="group-lede">Quando alguém entra na sua conta, usa-a para enganar os seus contactos.</p>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Roubo da conta WhatsApp pelo código</h4><p>Recebe um SMS com um código de 6 dígitos e logo a seguir uma mensagem (às vezes de um amigo já pirateado) a pedir que o envie “por engano”. Com esse código instalam o seu WhatsApp noutro telemóvel.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Nunca partilhe o código de 6 dígitos do WhatsApp, nem com amigos.</li><li>Ative a verificação em dois passos: Definições › Conta › Verificação em dois passos.</li><li>Adicione um email de recuperação nessa mesma opção.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Volte a registar o WhatsApp com o seu número: quem entrou perde o acesso.</li><li>Avise os seus contactos, por outro meio, de que a conta foi roubada.</li><li>Se pedirem um PIN que não conhece, aguarde o prazo indicado pela app e peça ajuda em Definições › Ajuda.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Acesso à conta sem cliques</h4><p>A PSP alertou para ataques que aproveitam falhas de software para copiar o acesso a uma conta WhatsApp noutro aparelho, sem a vítima clicar em nada nem dar qualquer código. Depois pedem dinheiro aos contactos.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Mantenha o sistema do telemóvel e o WhatsApp sempre atualizados.</li><li>Veja com regularidade Definições › Dispositivos associados e termine sessões que não reconhece.</li><li>Combine uma palavra-código em família antes de qualquer transferência.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Termine todas as sessões desconhecidas e atualize o telemóvel e a app.</li><li>Avise os contactos para ignorarem pedidos de dinheiro.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Perfis clonados no Instagram e no Facebook</h4><p>Alguém copia a sua fotografia e o seu nome, cria um perfil novo e pede amizade aos seus amigos para lhes pedir dinheiro ou espalhar links.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Esconda a sua lista de amigos e seguidores.</li><li>Desconfie de pedidos de amizade de quem já é seu amigo.</li><li>Coloque a conta como privada se não precisar de a ter pública.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Denuncie o perfil falso (no perfil: ⋯ › Denunciar › Finge ser outra pessoa).</li><li>Peça aos amigos para denunciarem também e publique um aviso no seu perfil verdadeiro.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Falsos avisos da Meta</h4><p>Mensagens ou emails a dizer que a sua página ou conta vai ser eliminada por violação de direitos de autor, com um link para “recorrer”. O link rouba a palavra-passe.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Lembre-se: a Meta não envia avisos destes por mensagem privada.</li><li>Veja os avisos verdadeiros em Definições › Central de Contas › Palavra-passe e segurança › Emails recentes.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Altere a palavra-passe e ative a autenticação de dois fatores.</li><li>Se perdeu o acesso, use facebook.com/hacked ou instagram.com/hacked.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>“Vota na minha filha”</h4><p>Um amigo (já pirateado) pede-lhe que vote num concurso através de um link. A página pede o seu número e um código, ou que inicie sessão. É assim que roubam a conta seguinte.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Desconfie de votações que pedem códigos ou que inicie sessão.</li><li>Confirme com a pessoa por telefone.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Siga os passos de roubo de conta acima.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Palavras-passe roubadas e repetidas</h4><p>Quando um site sofre uma fuga de dados, os burlões experimentam o mesmo email e a mesma palavra-passe noutros serviços. Quem repete palavras-passe perde várias contas de uma vez.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Use uma palavra-passe diferente em cada serviço importante.</li><li>Use um gestor de palavras-passe (o do Google, da Apple ou o Bitwarden) para não ter de as decorar.</li><li>Prefira frases longas a palavras curtas com símbolos.</li><li>Ative chaves de acesso (passkeys) onde existirem.</li><li>Veja em haveibeenpwned.com se o seu email apareceu em fugas de dados.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Altere a palavra-passe afetada e todas as iguais.</li><li>Ative a autenticação de dois fatores.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Duplicação do cartão SIM</h4><p>Com os seus dados pessoais, o burlão pede à operadora um cartão SIM novo com o seu número. Passa a receber os seus SMS e códigos do banco.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Não publique o seu número, data de nascimento ou morada.</li><li>Use apps de autenticação em vez de SMS sempre que possível.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se o telemóvel perder rede de repente sem motivo, ligue logo à operadora e ao banco a partir de outro telefone.</li></ul></div>
+        </div>
+      </details>
+      <div class="group-head" id="g-ia"><span class="group-ico" aria-hidden="true">🤖</span><h3>IA e conteúdos falsos</h3></div>
+      <p class="group-lede">A IA torna as burlas mais convincentes: vozes, caras e vídeos podem ser inventados.</p>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Deepfakes em vídeo</h4><p>Vídeos em que a cara e a voz de uma pessoa real são criadas por IA. Usam-se em anúncios falsos com famosos, em desinformação e em burlas por videochamada.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Desconfie de vídeos de famosos a recomendar investimentos ou produtos milagrosos.</li><li>Repare em lábios desfasados, piscar estranho, mãos e dentes deformados.</li><li>Procure a notícia em órgãos de comunicação fiáveis antes de partilhar.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Denuncie o anúncio ou vídeo na plataforma.</li><li>Use o Radar de Fontes deste site para verificar.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Clonagem de voz</h4><p>Bastam poucos segundos de áudio, tirados de um vídeo ou de uma nota de voz, para imitar a voz de alguém. Usa-se em chamadas falsas de familiares em apuros ou de chefes a pedir pagamentos.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Combine uma palavra-código em família e no trabalho.</li><li>Desligue e ligue de volta para o número que tem guardado.</li><li>Limite os áudios e vídeos públicos com a sua voz.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Não transfira nada e confirme com a pessoa por outro meio.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Deepfakes íntimos e sextorsão</h4><p>Imagens íntimas falsas criadas por IA a partir de fotografias normais, ou imagens reais obtidas por engano, usadas para ameaçar e pedir dinheiro ou mais imagens. Na UE, criar este tipo de conteúdos sem consentimento passou a ser uma prática proibida no Regulamento da IA.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Não envie imagens íntimas a ninguém que conheceu online.</li><li>Mantenha as contas privadas e cuidado com as fotografias públicas.</li><li>Fale com os alunos sobre isto: muitas vítimas são adolescentes.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Não pague nem envie mais nada: as ameaças continuam.</li><li>Guarde as provas, bloqueie e denuncie na plataforma.</li><li>Ligue para a Linha Internet Segura (800 21 90 90) e apresente queixa.</li><li>Se envolver menores, contacte a PJ: é crime grave.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Desinformação viral</h4><p>Notícias, imagens e áudios falsos ou fora de contexto que se espalham depressa no WhatsApp e nas redes, muitas vezes para gerar medo, raiva ou cliques.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Antes de partilhar, pare e verifique a fonte.</li><li>Pesquise a imagem para ver onde apareceu primeiro.</li><li>Desconfie de mensagens “reencaminhadas muitas vezes”.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se já partilhou, corrija no mesmo grupo.</li></ul></div>
+        </div>
+      </details>
+      <div class="group-head" id="g-apar"><span class="group-ico" aria-hidden="true">💻</span><h3>Aparelhos e ligações</h3></div>
+      <p class="group-lede">Proteja o telemóvel e o computador, que guardam tudo o resto.</p>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Apps falsas e programas maliciosos</h4><p>Apps fora das lojas oficiais (ficheiros .apk), extensões do navegador ou programas “gratuitos” que roubam dados, espiam o que escreve ou mostram publicidade.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Instale apps só da Google Play ou da App Store.</li><li>Leia as permissões: uma lanterna não precisa de aceder às SMS.</li><li>Desconfie de apps “oficiais” de bancos que chegam por link.</li><li>Mantenha o sistema e as apps atualizados.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Desinstale a app, faça uma análise com o antivírus e altere as palavras-passe a partir de outro aparelho.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Ransomware (sequestro de ficheiros)</h4><p>Um programa que bloqueia ou cifra todos os seus ficheiros e pede um resgate para os devolver. Ataca também escolas e câmaras.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Faça cópias de segurança regulares num disco externo desligado ou na nuvem.</li><li>Não abra anexos inesperados.</li><li>Mantenha o computador atualizado.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Desligue o aparelho da rede e não pague.</li><li>Avise os serviços informáticos da escola e o CNCS.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Wi-Fi público e redes falsas</h4><p>Redes abertas em cafés, aeroportos ou hotéis, ou redes falsas com nomes parecidos, onde alguém pode tentar ver o que faz.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Evite entrar no banco ou fazer compras em Wi-Fi público.</li><li>Prefira os dados móveis ou partilhe a ligação do seu telemóvel.</li><li>Confirme o nome exato da rede com o estabelecimento.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se entrou em contas importantes, altere as palavras-passe em casa.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Aplicações de espionagem e localização</h4><p>Apps instaladas às escondidas, ou a localização partilhada sem querer, que permitem a outra pessoa saber onde está e ler as suas mensagens.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Proteja o telemóvel com PIN e não o empreste desbloqueado.</li><li>Reveja a partilha de localização (Google Maps, Encontrar, Snapchat).</li><li>Veja a lista de apps instaladas e as que têm acesso à localização.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Se suspeitar de vigilância numa relação, peça ajuda à APAV (116 006) antes de mexer no telemóvel.</li></ul></div>
+        </div>
+      </details>
+      <div class="group-head" id="g-jovens"><span class="group-ico" aria-hidden="true">🧒</span><h3>Crianças e jovens</h3></div>
+      <p class="group-lede">Riscos que os professores e as famílias devem conhecer e conversar com os alunos.</p>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Ciberbullying</h4><p>Humilhação, ameaças, exclusão ou partilha de imagens de alguém através de mensagens, grupos ou redes sociais.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Fale do tema na aula e explique que partilhar também é participar.</li><li>Ensine a bloquear, denunciar e guardar provas.</li><li>Combine na escola a quem os alunos podem pedir ajuda.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Não responda às provocações e guarde as capturas de ecrã.</li><li>Informe a direção de turma e a família.</li><li>Contacte a Linha Internet Segura (800 21 90 90) ou o SOS Criança (116 111).</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Aliciamento online (grooming)</h4><p>Um adulto que finge ser jovem, ganha a confiança de uma criança com elogios e presentes, e a leva a enviar imagens ou a encontrar-se.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Explique às crianças que ninguém de confiança pede segredo.</li><li>Configure as contas dos mais novos como privadas e com controlo parental.</li><li>Mantenha uma conversa aberta, sem castigos, para que contem o que se passa.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Não apague nada e contacte de imediato a PJ.</li><li>Ligue para a Linha Internet Segura ou o SOS Criança.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Partilhar demais</h4><p>Fotografias com farda da escola, localização em tempo real, rotinas e dados pessoais que ficam online para sempre e podem ser usados por desconhecidos.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Antes de publicar, pergunte: deixaria um desconhecido ver isto?</li><li>Desative a localização nas fotografias e nas publicações.</li><li>Peça autorização antes de publicar fotografias de alunos ou de outras pessoas.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Apague a publicação e peça a quem a partilhou que a remova também.</li></ul></div>
+        </div>
+      </details>
+      <details class="risk">
+        <summary><span class="plus" aria-hidden="true"></span><div><h4>Desafios virais perigosos</h4><p>Desafios que circulam no TikTok e noutras redes e que incentivam comportamentos de risco.</p></div></summary>
+        <div class="risk-body">
+          <div class="risk-col avoid"><h5>✔ Como evitar</h5><ul><li>Fale sobre os desafios sem os mostrar nem explicar em detalhe.</li><li>Ensine a desconfiar de pressão de grupo e de “toda a gente está a fazer”.</li></ul></div>
+          <div class="risk-col did"><h5>⚠ Se já aconteceu</h5><ul><li>Em caso de perigo imediato, ligue 112.</li></ul></div>
+        </div>
+      </details>
+    </section>
+    <section id="plataformas" class="section">
+      <div class="section-head"><span class="section-num">03</span><h2>Definições por plataforma</h2></div>
+      <p class="section-lede">Os ajustes que valem a pena fazer hoje, em cada aplicação.</p>
+      <div class="plat-grid">
+        <div class="plat"><h3>💬 WhatsApp</h3><dl><dt>Verificação em dois passos</dt><dd>Definições › Conta › Verificação em dois passos › Ativar. Crie um PIN de 6 dígitos e junte um email.</dd><dt>Dispositivos associados</dt><dd>Definições › Dispositivos associados. Termine qualquer sessão que não reconheça.</dd><dt>Silenciar desconhecidos</dt><dd>Definições › Privacidade › Chamadas › Silenciar chamadas de números desconhecidos.</dd><dt>Quem o adiciona a grupos</dt><dd>Definições › Privacidade › Grupos › Os meus contactos.</dd><dt>Fotografia e “visto por último”</dt><dd>Definições › Privacidade. Mostre só aos seus contactos.</dd><dt>Nunca partilhe</dt><dd>O código de 6 dígitos que chega por SMS. Ninguém da equipa do WhatsApp o pede.</dd></dl></div>
+        <div class="plat"><h3>📸 Instagram</h3><dl><dt>Autenticação de dois fatores</dt><dd>Definições › Central de Contas › Palavra-passe e segurança › Autenticação de dois fatores. Prefira uma app de autenticação a SMS.</dd><dt>Onde tem sessão iniciada</dt><dd>Na mesma secção, veja os aparelhos e termine sessões estranhas.</dd><dt>Conta privada</dt><dd>Definições › Privacidade da conta. Útil sobretudo para contas pessoais e de alunos.</dd><dt>Mensagens de desconhecidos</dt><dd>Definições › Mensagens e respostas a histórias. Limite quem lhe pode escrever.</dd><dt>Emails do Instagram</dt><dd>Central de Contas › Palavra-passe e segurança › Emails recentes: só os que aparecem aí são verdadeiros.</dd></dl></div>
+        <div class="plat"><h3>👥 Facebook</h3><dl><dt>Autenticação de dois fatores</dt><dd>Definições › Central de Contas › Palavra-passe e segurança › Autenticação de dois fatores.</dd><dt>Alertas de início de sessão</dt><dd>Na mesma secção, ative os alertas de inícios de sessão não reconhecidos.</dd><dt>Lista de amigos escondida</dt><dd>Definições › Privacidade › Quem pode ver a sua lista de amigos › Só eu. Dificulta os perfis clonados.</dd><dt>Verificação de privacidade</dt><dd>Definições › Privacidade › Verificação de privacidade. Um assistente guiado que revê tudo.</dd><dt>Marketplace</dt><dd>Pague e receba só com métodos seguros. Nunca vá ao Multibanco a pedido de um comprador.</dd></dl></div>
+        <div class="plat"><h3>📧 Email</h3><dl><dt>Verificação em dois passos</dt><dd>Gmail: myaccount.google.com › Segurança. Outlook: account.microsoft.com › Segurança.</dd><dt>Verificação de segurança</dt><dd>O Google e a Microsoft têm um assistente que mostra aparelhos, apps e palavras-passe em risco.</dd><dt>Remetente real</dt><dd>Toque no nome do remetente para ver o endereço completo. Desconfie de domínios parecidos (g0v, paypa1).</dd><dt>Email de recuperação e telefone</dt><dd>Mantenha-os atualizados: são a forma de recuperar a conta.</dd><dt>Reencaminhamentos</dt><dd>Veja se há regras de reencaminhamento que não criou: é um sinal de conta comprometida.</dd></dl></div>
+      </div>
+      <div class="warn">⚠️ <div>Os nomes dos menus mudam de vez em quando entre versões das apps. Se não encontrar a opção, pesquise na própria app por <b>“dois fatores”</b> ou <b>“dois passos”</b>.</div></div>
+    </section>
+    <section id="regras" class="section">
+      <div class="section-head"><span class="section-num">04</span><h2>Regras de ouro da segurança digital</h2></div>
+      <ol class="rules">
+        <li><div><b>Pare, pense e confirme</b><span>Perante qualquer pedido urgente, espere uns minutos e confirme por outro canal.</span></div></li>
+        <li><div><b>Nunca dê códigos</b><span>Códigos de SMS, PIN e palavras-passe são só seus. Nenhuma entidade séria os pede.</span></div></li>
+        <li><div><b>Uma palavra-passe por serviço</b><span>Use um gestor de palavras-passe e frases longas.</span></div></li>
+        <li><div><b>Ative a verificação em dois passos</b><span>No email, no WhatsApp, nas redes sociais e no banco.</span></div></li>
+        <li><div><b>Use chaves de acesso (passkeys)</b><span>Onde existirem: são mais seguras do que palavras-passe.</span></div></li>
+        <li><div><b>Atualize tudo</b><span>Sistema, apps e navegador. Muitas atualizações corrigem falhas de segurança.</span></div></li>
+        <li><div><b>Combine uma palavra-código</b><span>Em família e no trabalho, para confirmar pedidos de dinheiro.</span></div></li>
+        <li><div><b>Desligue e ligue você</b><span>Para o número oficial que já conhece, nunca para o número que lhe dão.</span></div></li>
+        <li><div><b>Escreva o endereço à mão</b><span>Entre no banco, nas Finanças ou na Segurança Social pelo seu caminho, não por links.</span></div></li>
+        <li><div><b>Para receber, não faça nada</b><span>No MB Way e nas vendas online, receber dinheiro nunca exige ir ao Multibanco.</span></div></li>
+        <li><div><b>Instale só das lojas oficiais</b><span>E reveja as permissões das apps.</span></div></li>
+        <li><div><b>Faça cópias de segurança</b><span>Das fotografias e dos documentos importantes, com regularidade.</span></div></li>
+        <li><div><b>Partilhe menos</b><span>Contas privadas, localização desligada e listas de amigos escondidas.</span></div></li>
+        <li><div><b>Desconfie do que é bom demais</b><span>Prémios, lucros garantidos e empregos fáceis são o isco mais comum.</span></div></li>
+        <li><div><b>Proteja o ecrã</b><span>PIN ou impressão digital no telemóvel e bloqueio automático no computador.</span></div></li>
+        <li><div><b>Cuidado com o Wi-Fi público</b><span>Nada de banco ou compras em redes abertas.</span></div></li>
+        <li><div><b>Vigie as suas contas</b><span>Ative alertas de movimentos no banco e reveja os extratos.</span></div></li>
+        <li><div><b>Fale sobre isto</b><span>Com os pais, os avós e os alunos. Quem sabe que estas burlas existem cai menos.</span></div></li>
+        <li><div><b>Não tenha vergonha</b><span>Qualquer pessoa pode ser enganada. Agir depressa e denunciar é o que faz a diferença.</span></div></li>
+      </ol>
+    </section>
+    <section id="ajuda" class="section">
+      <div class="section-head"><span class="section-num">05</span><h2>Onde pedir ajuda em Portugal</h2></div>
+      <p class="section-lede">Agir depressa aumenta a probabilidade de recuperar o dinheiro e a conta.</p>
+      <h3 style="font-size:1.1rem;color:var(--text);margin:8px 0 0">Os primeiros minutos contam</h3>
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><strong>Banco.</strong> Ligue já para a linha 24 horas do seu banco (está no verso do cartão) para bloquear cartões, MB Way e transferências.</div></li>
+        <li><span class="step-n">2</span><div><strong>Palavras-passe.</strong> Altere a palavra-passe da conta afetada e de todas onde a repetia, a partir de um aparelho seguro.</div></li>
+        <li><span class="step-n">3</span><div><strong>Sessões.</strong> Termine as sessões desconhecidas e ative a verificação em dois passos.</div></li>
+        <li><span class="step-n">4</span><div><strong>Contactos.</strong> Avise os seus contactos, por outro meio, para ignorarem mensagens em seu nome.</div></li>
+        <li><span class="step-n">5</span><div><strong>Provas.</strong> Guarde capturas de ecrã, números, links, emails e comprovativos. Não apague a conversa.</div></li>
+        <li><span class="step-n">6</span><div><strong>Queixa.</strong> Apresente queixa na PSP, GNR, PJ ou Ministério Público, presencialmente ou pela Queixa Eletrónica do Ministério da Administração Interna.</div></li>
+      </ol>
+      <h3 style="font-size:1.1rem;color:var(--text);margin:26px 0 0">Contactos úteis</h3>
+      <div class="help-grid">
+        <div class="help"><h4>Emergência</h4><span class="num">112</span><p>Perigo imediato para alguém.</p></div>
+        <div class="help"><h4>Linha Internet Segura</h4><span class="num">800 21 90 90</span><p>Gratuita. Apoio em ciberbullying, sextorsão, burlas e conteúdos ilegais online.</p></div>
+        <div class="help"><h4>SOS Criança</h4><span class="num">116 111</span><p>Gratuita. Para crianças e jovens em perigo, ou adultos preocupados com eles.</p></div>
+        <div class="help"><h4>APAV · Apoio à Vítima</h4><span class="num">116 006</span><p>Gratuita. Apoio a vítimas de crime, incluindo burlas e violência online.</p></div>
+        <div class="help"><h4>Polícia Judiciária</h4><span class="num">policiajudiciaria.pt</span><p>Crimes informáticos, aliciamento de menores e burlas graves.</p></div>
+        <div class="help"><h4>PSP e GNR</h4><span class="num">Esquadra ou posto mais próximo</span><p>Para apresentar queixa. Leve as provas.</p></div>
+        <div class="help"><h4>CNCS · Centro Nacional de Cibersegurança</h4><span class="num">cncs.gov.pt</span><p>Alertas, guias de boas práticas e comunicação de incidentes.</p></div>
+        <div class="help"><h4>Banco de Portugal</h4><span class="num">clientebancario.bportugal.pt</span><p>Alertas sobre entidades não autorizadas e direitos em operações não autorizadas.</p></div>
+        <div class="help"><h4>CMVM</h4><span class="num">cmvm.pt</span><p>Confirmar se uma entidade de investimento está autorizada.</p></div>
+      </div>
+    </section>
+    <section id="fontes" class="section">
+      <div class="section-head"><span class="section-num">06</span><h2>Fontes</h2></div>
+      <ol class="biblio">
+        <li><a href="https://www.policiajudiciaria.pt/burlas-ola-pai-ola-mae/" target="_blank" rel="noopener">Polícia Judiciária · Burlas “Olá Pai… olá Mãe”</a></li>
+        <li><a href="https://postal.pt/nacional/nao-precisa-de-nada-seu-nem-um-clique-nem-um-codigo-psp-alerta-para-nova-burla-que-chegou-a-portugal-e-e-mais-dificil-de-detetar-que-o-ola-pai-ola-mae/" target="_blank" rel="noopener">Postal · PSP alerta para burla sem cliques nem códigos (set. 2026)</a></li>
+        <li><a href="https://postal.pt/nacional/burlas-no-whatsapp-estao-cada-vez-mais-impossiveis-de-detetar-saiba-reconhecer-os-sinais-e-proteger-se/" target="_blank" rel="noopener">Postal · Burlas no WhatsApp: sinais e conselhos do CNCS e do Banco de Portugal (set. 2026)</a></li>
+        <li><a href="https://observador.pt/2026/01/29/ministerio-publico-alerta-para-burla-no-whatsapp-para-falsos-pagamentos-a-seguranca-social/" target="_blank" rel="noopener">Observador · Ministério Público alerta para falsas dívidas à Segurança Social (jan. 2026)</a></li>
+        <li><a href="https://www.cncs.gov.pt/pt/boas-praticas-contra-mensagens-instantaneas-fraudulentas/" target="_blank" rel="noopener">CNCS · Boas práticas contra mensagens instantâneas fraudulentas</a></li>
+        <li><a href="https://clientebancario.bportugal.pt/" target="_blank" rel="noopener">Banco de Portugal · Portal do Cliente Bancário</a></li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html"><span class="mark">TF</span><span>Tech<em>For</em>You</span></a>
+    <nav class="foot-links">
+      <a href="index.html">Vídeos</a>
+      <a href="index.html#tutoriais">Tutoriais</a>
+      <a href="prompts.html">Prompts</a>
+      <a href="radar.html">Radar de Fontes</a>
+      <a href="seguranca.html">Segurança Digital</a>
+      <a href="etica.html">Ética e IA</a>
+      <a href="livro.html">O livro</a>
+      <a href="novidades.html">Novidades</a>
+      <a href="https://www.youtube.com/@TechForYou-ww3zt" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+    <p class="foot-copy">© <span id="yy"></span> Fátima Diogo · TechForYou. Informação de caráter geral, atualizada a 31 de dezembro de 2026. Confirme sempre nas fontes oficiais.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const top = document.getElementById('top');
+  const onScroll = () => top.classList.toggle('stuck', scrollY > 8);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+  document.getElementById('yy').textContent = new Date().getFullYear();
+
+  const ex = document.getElementById('expand-all');
+  ex.addEventListener('click', () => {
+    const all = document.querySelectorAll('.risk');
+    const open = ex.dataset.open !== '1';
+    all.forEach(d => d.open = open);
+    ex.dataset.open = open ? '1' : '0';
+    ex.textContent = open ? 'Fechar todos' : 'Abrir todos';
+  });
+
+})();
+
+document.querySelectorAll('.rdrop').forEach(d=>{const b=d.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=d.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});});
+document.addEventListener('click',()=>document.querySelectorAll('.rdrop.open').forEach(d=>{d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false');}));
+</script>
+
+</body>
+</html>

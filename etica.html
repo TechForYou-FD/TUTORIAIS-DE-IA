@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ética e IA no Ensino — TechForYou</title>
+<meta name="description" content="Ética e inteligência artificial no ensino: o Regulamento Europeu da IA, as orientações éticas da Comissão Europeia, as orientações do EduQA para as escolas portuguesas e as regras de ouro da IA na escola.">
+<meta name="theme-color" content="#071130">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#071130; --bg-2:#0b1c48; --surface:#102254; --surface-2:#172c66;
+  --border:rgba(130,170,255,.20); --border-strong:rgba(130,170,255,.38);
+  --text:#eef3ff; --muted:#a6b6de; --faint:#6f80ad;
+  --blue:#5aa2ff; --violet:#8a63ff; --pink:#e0247d; --gold:#ffc24d; --green:#3ddc97;
+  --grad:linear-gradient(135deg,#5aa2ff 0%,#8a63ff 48%,#e0247d 100%);
+  --divider:linear-gradient(90deg,transparent,rgba(90,162,255,.5) 20%,rgba(224,36,125,.5) 80%,transparent);
+  --r:18px; --ease:cubic-bezier(.16,.84,.44,1); --fast:.18s; --dur:.45s;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:1.14;margin:0 0 .5em;letter-spacing:-.015em;text-wrap:balance;}
+p{margin:0 0 1em;color:var(--muted);}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+img{max-width:100%;display:block;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+::selection{background:var(--pink);color:#fff;}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}}
+
+.bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.32;}
+.b1{width:540px;height:540px;background:var(--blue);top:-200px;left:-140px;animation:f1 24s ease-in-out infinite;}
+.b2{width:480px;height:480px;background:var(--pink);top:12%;right:-180px;animation:f2 28s ease-in-out infinite;}
+.b3{width:420px;height:420px;background:var(--violet);bottom:-180px;left:32%;animation:f3 32s ease-in-out infinite;}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,80px) scale(1.15);}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-70px,60px) scale(1.1);}}
+@keyframes f3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(50px,-40px) scale(1.2);}}
+.veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,transparent 0%,var(--bg) 82%);}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease),border-color var(--fast) var(--ease);}
+.btn svg{transition:transform var(--fast) var(--ease);flex-shrink:0;}
+.btn:hover{transform:translateY(-3px);}
+.btn:active{transform:translateY(-1px) scale(.98);}
+.btn-main{background:var(--grad);color:#fff;box-shadow:0 14px 32px -12px rgba(224,36,125,.6);}
+.btn-main:hover{box-shadow:0 22px 46px -14px rgba(224,36,125,.75);}
+.btn-soft{background:var(--surface);color:var(--text);border:1px solid var(--border);}
+.btn-soft:hover{border-color:var(--border-strong);}
+
+.top{position:sticky;top:0;z-index:60;border-bottom:1px solid transparent;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease);}
+.top.stuck{background:rgba(7,17,48,.82);backdrop-filter:blur(16px) saturate(140%);border-color:var(--border);}
+.top-in{display:flex;align-items:center;gap:16px;height:70px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;font-size:.76rem;font-weight:800;transition:transform var(--fast) var(--ease);}
+.brand:hover .mark{transform:rotate(-8deg) scale(1.07);}
+.brand em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.top-nav{margin-left:auto;display:flex;gap:6px;align-items:center;}
+.top-nav a{padding:9px 15px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease),background var(--fast) var(--ease);}
+.top-nav a:hover{color:var(--text);background:var(--surface);}
+.top-nav a.cta{background:var(--grad);color:#fff;}
+.top-nav a.cta:hover{transform:translateY(-2px);}
+@media(max-width:720px){.top-nav a.hide-sm{display:none;}}
+
+.hero{padding:56px 0 30px;}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:15px;}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(224,36,125,.22);}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);color:var(--gold);max-width:20ch;}
+.hero p.lede{font-size:1.1rem;max-width:66ch;}
+
+.idx{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin:28px 0 8px;}
+.idx-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
+.idx-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;}
+.idx-list a{display:block;padding:6px 0;font-size:.92rem;font-weight:500;color:var(--text);border-bottom:1px dashed transparent;transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease);}
+.idx-list a:hover{color:var(--blue);border-color:var(--border-strong);}
+@media(max-width:640px){.idx-list{grid-template-columns:1fr;}}
+
+.section{padding:44px 0;border-top:1px solid var(--border);}
+.section:first-of-type{border-top:none;}
+.section-head{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.section-num{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.92rem;color:var(--bg);background:var(--grad);width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section h2{font-size:1.45rem;margin:0;display:flex;align-items:center;gap:10px;color:var(--text);}
+.section-lede{max-width:70ch;}
+
+.aspect{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin:16px 0;}
+.aspect-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.aspect-num{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center;}
+.aspect-head h3{margin:0;font-size:1.05rem;color:var(--text);}
+.aspect-desc{margin:0 0 10px;font-size:.92rem;}
+.example{background:rgba(7,17,48,.55);border:1px dashed var(--border-strong);border-radius:12px;padding:14px 18px;margin-top:10px;}
+.example-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 6px;}
+.example p{margin:0 0 6px;font-size:.9rem;color:var(--text);}
+.example p:last-child{margin-bottom:0;}
+
+.tip,.warn,.ok{margin:18px 0;padding:14px 18px;border-radius:12px;font-size:.9rem;color:var(--text);display:flex;gap:10px;align-items:flex-start;}
+.tip{background:rgba(90,162,255,.1);border:1px solid rgba(90,162,255,.32);}
+.warn{background:rgba(255,194,77,.1);border:1px solid rgba(255,194,77,.32);}
+.ok{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.32);}
+.tip b,.warn b,.ok b{color:var(--gold);}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;}
+.compare-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;}
+.compare-col h4{margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;}
+.compare-col.good h4{color:var(--green);}
+.compare-col.bad h4{color:var(--pink);}
+.compare-col ul{list-style:none;margin:0;padding:0;}
+.compare-col li{padding:9px 0;border-bottom:1px solid var(--border);font-size:.88rem;color:var(--text);}
+.compare-col li:last-child{border-bottom:none;}
+@media(max-width:720px){.compare{grid-template-columns:1fr;}}
+
+.steps{list-style:none;margin:22px 0;padding:0;position:relative;}
+.steps::before{content:"";position:absolute;left:16px;top:6px;bottom:6px;width:1px;background:var(--border-strong);}
+.steps li{display:flex;gap:16px;padding:10px 0;position:relative;}
+.step-n{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.8rem;color:var(--blue);position:relative;z-index:1;}
+.steps li>div{padding-top:6px;font-size:.94rem;color:var(--text);}
+.steps li>div strong{color:var(--text);}
+
+.worked{background:var(--surface);border:1px solid var(--border-strong);border-left:3px solid var(--violet);border-radius:12px;padding:18px 22px;margin:20px 0;}
+.worked h4{margin:0 0 10px;font-size:.92rem;color:var(--text);display:flex;align-items:center;gap:8px;}
+.worked dt{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.82rem;color:var(--blue);margin-top:10px;}
+.worked dt:first-of-type{margin-top:0;}
+.worked dd{margin:2px 0 0;font-size:.9rem;color:var(--muted);}
+.worked .concl{margin-top:12px;font-size:.86rem;color:var(--faint);}
+
+.checklist{list-style:none;margin:18px 0;padding:0;}
+.checklist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.94rem;color:var(--text);}
+.checklist li:last-child{border-bottom:none;}
+.checklist li::before{content:"☐";color:var(--blue);flex-shrink:0;}
+
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0;}
+.tool-card{padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.tool-card h4{margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-size:.95rem;color:var(--text);}
+.tool-card p{margin:0;font-size:.85rem;color:var(--muted);}
+
+.biblio{list-style:decimal;margin:18px 0;padding-left:22px;}
+.biblio li{padding:9px 0 9px 6px;border-bottom:1px solid var(--border);font-size:.92rem;color:var(--text);}
+.biblio li:last-child{border-bottom:none;}
+.biblio li::marker{color:var(--blue);font-weight:700;}
+.biblio a{color:var(--blue);text-decoration:underline;text-underline-offset:2px;}
+
+footer{border-top:1px solid var(--border);padding:40px 0;}
+.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap;}
+.foot-links a{font-size:.88rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease);}
+.foot-links a:hover{color:var(--blue);}
+.foot-copy{width:100%;font-size:.78rem;color:var(--faint);border-top:1px solid var(--border);padding-top:18px;margin:6px 0 0;}
+
+/* menu Recursos */
+.rdrop{position:relative;}
+.rdrop>button{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease),background var(--fast) var(--ease);white-space:nowrap;}
+.rdrop>button:hover,.rdrop.open>button,.rdrop>button.is-current{color:var(--text);background:var(--surface);}
+.rdrop>button svg{transition:transform var(--fast) var(--ease);}
+.rdrop.open>button svg{transform:rotate(180deg);}
+.rdrop-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:240px;display:flex;flex-direction:column;gap:2px;padding:8px;background:#0d1d4d;border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 24px 50px -20px #000;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease);z-index:80;}
+.rdrop.open .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}
+@media(hover:hover){.rdrop:hover .rdrop-menu,.rdrop:focus-within .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}}
+.rdrop-menu a{padding:10px 14px!important;border-radius:10px!important;font-size:.9rem;font-weight:600;color:var(--muted)!important;background:none!important;white-space:nowrap;}
+.rdrop-menu a:hover,.rdrop-menu a[aria-current]{color:var(--text)!important;background:var(--surface)!important;}
+.top-nav a{white-space:nowrap;}
+
+/* sinais */
+.signals{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:22px 0 6px;}
+.signal{padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.signal h3{margin:0 0 4px;font-size:1rem;color:var(--text);display:flex;gap:8px;align-items:center;}
+.signal p{margin:0;font-size:.88rem;}
+
+/* perigos */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px;}
+.chip{padding:8px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:.85rem;font-weight:600;color:var(--muted);transition:transform var(--fast) var(--ease),color var(--fast) var(--ease),border-color var(--fast) var(--ease);}
+.chip:hover{transform:translateY(-2px);color:var(--text);border-color:var(--border-strong);}
+.group-head{display:flex;align-items:center;gap:12px;margin:34px 0 6px;}
+.group-head h3{margin:0;font-size:1.2rem;color:var(--text);}
+.group-ico{font-size:1.4rem;}
+.group-lede{margin:0 0 14px;font-size:.92rem;}
+.risk{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin:10px 0;transition:border-color var(--fast) var(--ease);}
+.risk[open]{border-color:var(--border-strong);}
+.risk summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;}
+.risk summary::-webkit-details-marker{display:none;}
+.risk summary .plus{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;transition:transform var(--fast) var(--ease);margin-top:2px;}
+.risk summary .plus::after{content:'+';}
+.risk[open] summary .plus::after{content:'−';}
+.risk summary h4{margin:0 0 3px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.02rem;color:var(--text);}
+.risk summary p{margin:0;font-size:.9rem;}
+.risk-body{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px 18px 60px;}
+@media(max-width:720px){.risk-body{grid-template-columns:1fr;padding-left:20px;}}
+.risk-col h5{margin:0 0 8px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
+.risk-col.avoid h5{color:var(--green);}
+.risk-col.did h5{color:#ff8fc2;}
+.risk-col ul{margin:0;padding-left:18px;}
+.risk-col li{font-size:.88rem;color:var(--text);padding:3px 0;}
+.expand-all{margin-left:auto;font-size:.82rem;font-weight:700;color:var(--blue);}
+
+/* plataformas */
+.plat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:22px 0;}
+.plat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;}
+.plat h3{margin:0 0 12px;font-size:1.1rem;color:var(--text);}
+.plat dl{margin:0;}
+.plat dt{font-weight:700;font-size:.86rem;color:var(--blue);margin-top:10px;}
+.plat dt:first-child{margin-top:0;}
+.plat dd{margin:2px 0 0;font-size:.86rem;color:var(--muted);}
+
+/* regras de ouro */
+.rules{list-style:none;margin:22px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;counter-reset:r;}
+.rules li{counter-increment:r;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.rules li::before{content:counter(r);flex-shrink:0;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ffc24d,#ff9a3d);color:#071130;display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.85rem;}
+.rules b{display:block;color:var(--text);font-size:.95rem;}
+.rules span{font-size:.86rem;color:var(--muted);}
+
+/* ajuda */
+.help-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:18px 0;}
+.help{padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.help h4{margin:0 0 4px;font-size:.92rem;color:var(--text);font-family:'Bricolage Grotesque',sans-serif;}
+.help .num{display:block;font-family:'JetBrains Mono',monospace;font-size:1.05rem;color:var(--gold);margin-bottom:4px;word-break:break-word;}
+.help p{margin:0;font-size:.85rem;}
+
+/* tópicos (ética) */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:22px 0;}
+.topic{padding:20px 22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);border-top:3px solid var(--violet);transition:transform var(--fast) var(--ease),border-color var(--fast) var(--ease);}
+.topic:hover{transform:translateY(-3px);border-color:var(--border-strong);}
+.topic h3{margin:0 0 4px;font-size:1.06rem;color:var(--text);}
+.topic .sub{margin:0 0 10px;font-size:.86rem;font-weight:700;color:var(--blue);}
+.topic p:last-child{margin:0;font-size:.9rem;}
+.topics.pt .topic{border-top-color:var(--green);}
+.updated{display:inline-block;margin-top:6px;font-size:.8rem;color:var(--faint);}
+
+/* menu Recursos */
+.rdrop{position:relative;}
+.rdrop>button{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease),background var(--fast) var(--ease);white-space:nowrap;}
+.rdrop>button:hover,.rdrop.open>button,.rdrop>button.is-current{color:var(--text);background:var(--surface);}
+.rdrop>button svg{transition:transform var(--fast) var(--ease);}
+.rdrop.open>button svg{transform:rotate(180deg);}
+.rdrop-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:240px;display:flex;flex-direction:column;gap:2px;padding:8px;background:#0d1d4d;border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 24px 50px -20px #000;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease);z-index:80;}
+.rdrop.open .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}
+@media(hover:hover){.rdrop:hover .rdrop-menu,.rdrop:focus-within .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}}
+.rdrop-menu a{padding:10px 14px!important;border-radius:10px!important;font-size:.9rem;font-weight:600;color:var(--muted)!important;background:none!important;white-space:nowrap;}
+.rdrop-menu a:hover,.rdrop-menu a[aria-current]{color:var(--text)!important;background:var(--surface)!important;}
+.top-nav a{white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <span class="veil"></span>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="mark">TF</span><span>Tech<em>For</em>You</span></a>
+    <nav class="top-nav">
+      <a href="index.html" class="hide-sm">Vídeos</a>
+      <a href="index.html#tutoriais" class="hide-sm">Tutoriais</a>
+      <div class="rdrop">
+        <button type="button" class="is-current" aria-haspopup="true" aria-expanded="false">Recursos <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="rdrop-menu">
+          <a href="prompts.html">Prompts para Professores</a>
+          <a href="prompts.html#codigos">Códigos do ChatGPT</a>
+          <a href="radar.html">Radar de Fontes</a>
+          <a href="seguranca.html">Segurança Digital</a>
+          <a href="etica.html" aria-current="page">Ética e IA no Ensino</a>
+        </div>
+      </div>
+      <a href="novidades.html" class="hide-sm">Novidades</a>
+      <a href="livro.html" class="cta">O livro</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">⚖️ Recursos · Ética e IA no ensino</p>
+      <h1>Ética e IA no ensino: o que diz a União Europeia e o que diz Portugal.</h1>
+      <p class="lede">
+        As regras e orientações essenciais em tópicos curtos: o Regulamento Europeu da IA, as orientações
+        éticas da Comissão Europeia e as novas orientações do EduQA para as escolas portuguesas, com as
+        regras de ouro para usar IA na sala de aula.
+      </p>
+      <span class="updated">Atualizado a 31 de dezembro de 2026</span>
+    </div>
+  </section>
+  <div class="wrap">
+    <nav class="idx" aria-label="Índice">
+      <span class="idx-label">Nesta página</span>
+      <ol class="idx-list">
+        <li><a href="#ue">01 · União Europeia</a></li>
+        <li><a href="#portugal">02 · Portugal: orientações do EduQA</a></li>
+        <li><a href="#regras">03 · Regras de ouro da IA na escola</a></li>
+        <li><a href="#fontes">04 · Fontes</a></li>
+      </ol>
+    </nav>
+    <section id="ue" class="section">
+      <div class="section-head"><span class="section-num">01</span><h2>🇪🇺 União Europeia</h2></div>
+      <p class="section-lede">O enquadramento legal e ético comum a todos os países da UE.</p>
+      <div class="topics ">
+        <article class="topic"><h3>Regulamento Europeu da IA</h3><p class="sub">A primeira lei do mundo só sobre inteligência artificial</p><p>O Regulamento (UE) 2024/1689 classifica os sistemas de IA pelo risco que representam: proibidos, de risco elevado, com obrigações de transparência e de risco mínimo. Quanto maior o risco para as pessoas, mais regras.</p></article>
+        <article class="topic"><h3>Práticas proibidas na escola</h3><p class="sub">O que já não é permitido desde fevereiro de 2025</p><p>Entre outras, é proibido usar IA para reconhecer emoções de alunos e professores em estabelecimentos de ensino, para manipular comportamentos de forma enganosa ou para explorar a vulnerabilidade de crianças.</p></article>
+        <article class="topic"><h3>Novas proibições em 2026</h3><p class="sub">Deepfakes íntimos e abuso sexual de menores</p><p>O pacote Omnibus Digital (Regulamento (UE) 2026/1744) acrescentou a proibição de sistemas que criam imagens íntimas realistas de pessoas identificáveis sem consentimento e de material de abuso sexual de crianças.</p></article>
+        <article class="topic"><h3>IA de risco elevado na educação</h3><p class="sub">Regras mais apertadas a partir de dezembro de 2027</p><p>São de risco elevado os sistemas usados para admitir alunos, avaliar resultados de aprendizagem, decidir o nível de ensino adequado ou vigiar comportamentos durante testes. Exigirão supervisão humana, qualidade dos dados e registos. O Omnibus Digital adiou estas regras para 2 de dezembro de 2027.</p></article>
+        <article class="topic"><h3>Transparência</h3><p class="sub">Saber quando se fala com uma máquina</p><p>Quem conversa com um chatbot deve ser informado de que é uma IA, e os conteúdos gerados ou manipulados por IA, como os deepfakes, devem ser identificados como tal.</p></article>
+        <article class="topic"><h3>Literacia em IA</h3><p class="sub">Saber usar, conhecer limites e riscos</p><p>O Regulamento pede às organizações que usam IA, incluindo escolas, que apoiem a formação de quem a utiliza: perceber como funciona, onde erra e que riscos traz.</p></article>
+        <article class="topic"><h3>Proteção de dados (RGPD)</h3><p class="sub">Os dados dos alunos estão protegidos por lei</p><p>Nomes, classificações, fotografias, relatórios e trabalhos identificáveis são dados pessoais. Em Portugal, só a partir dos 13 anos um jovem pode consentir sozinho no tratamento dos seus dados em serviços online.</p></article>
+        <article class="topic"><h3>Orientações éticas da Comissão Europeia</h3><p class="sub">Um guia de 2022 escrito para professores</p><p>As “Orientações éticas sobre a utilização de IA e de dados no ensino e na aprendizagem” propõem quatro perguntas-chave: agência humana, equidade, humanidade e escolha justificada, com perguntas práticas para avaliar uma ferramenta antes de a usar.</p></article>
+        <article class="topic"><h3>DigComp 3.0</h3><p class="sub">A IA passa a fazer parte da competência digital</p><p>O Quadro Europeu de Competência Digital para os Cidadãos, atualizado em 2025, integra a IA em todas as áreas: procurar informação, criar conteúdos, comunicar com segurança e resolver problemas.</p></article>
+      </div>
+    </section>
+    <section id="portugal" class="section">
+      <div class="section-head"><span class="section-num">02</span><h2>🇵🇹 Portugal: orientações do EduQA</h2></div>
+      <p class="section-lede">O que as novas orientações nacionais pedem a escolas, professores e alunos.</p>
+      <div class="topics pt">
+        <article class="topic"><h3>Quem define as regras</h3><p class="sub">O EduQA, instituto do Ministério da Educação</p><p>As “Orientações para a utilização responsável da IA em contexto educativo” foram preparadas pelo Instituto de Educação, Qualidade e Avaliação (EduQA), sob a tutela do Ministério da Educação, Ciência e Inovação, e aplicam-se a escolas públicas e privadas.</p></article>
+        <article class="topic"><h3>Calendário</h3><p class="sub">Consulta pública em 2026, versão final em janeiro de 2027</p><p>O documento esteve em consulta pública a partir de 15 de outubro de 2026, com parecer pedido à OCDE. A versão final está prevista para o início do 2.º período, a 4 de janeiro de 2027, e as escolas já podem aplicá-lo.</p></article>
+        <article class="topic"><h3>Princípio central</h3><p class="sub">A IA entra quando acrescenta aprendizagem</p><p>A IA deve ser usada só quando amplia oportunidades de aprender, participar e criar, sem pôr em causa a autonomia intelectual dos alunos, a responsabilidade pedagógica do professor, a equidade no acesso e os direitos das pessoas.</p></article>
+        <article class="topic"><h3>Educação pré-escolar</h3><p class="sub">O brincar e a relação humana em primeiro lugar</p><p>A IA pode apoiar o trabalho dos educadores, mas não se prevê nem se recomenda o uso direto ou autónomo pelas crianças.</p></article>
+        <article class="topic"><h3>Ensino básico e secundário</h3><p class="sub">Uma relação crítica, não de dependência</p><p>A IA pode apoiar a compreensão, a prática, a criação e a resolução de problemas, desde que os alunos aprendam aos poucos a perceber como funciona, a detetar erros e enviesamentos e a verificar fontes.</p></article>
+        <article class="topic"><h3>Três modalidades de tarefa</h3><p class="sub">Sem IA, IA de apoio e IA integrada</p><p>“Sem IA” serve para observar o desempenho autónomo; na “IA de apoio” a IA só entra nas etapas definidas pelo professor; na “IA integrada” a IA faz parte da tarefa ou é ela própria objeto de estudo.</p></article>
+        <article class="topic"><h3>Regras claras antes da tarefa</h3><p class="sub">O professor define e comunica as condições</p><p>Antes de cada atividade, o professor indica que ferramentas são autorizadas, para quê e em que etapas, como se identifica o uso de IA e quais os critérios de avaliação.</p></article>
+        <article class="topic"><h3>O papel do aluno</h3><p class="sub">Usar o que é permitido e assumir a autoria</p><p>O aluno usa só as ferramentas e etapas autorizadas, indica quando usou IA e, antes de entregar, revê o resultado, confirma a informação, protege dados e identifica a sua própria contribuição.</p></article>
+        <article class="topic"><h3>Dados e privacidade</h3><p class="sub">Nada de dados pessoais em ferramentas não aprovadas</p><p>Não se introduzem dados pessoais, trabalhos identificáveis, classificações, fotografias ou informação sensível em ferramentas que a escola não aprovou.</p></article>
+        <article class="topic"><h3>Conteúdos falsos</h3><p class="sub">Um deepfake é um incidente, não uma brincadeira</p><p>Imagens, vídeos ou áudios falsos de pessoas da comunidade escolar são tratados como incidentes de cidadania digital e de segurança, que podem justificar procedimentos legais.</p></article>
+        <article class="topic"><h3>Cinco instrumentos práticos</h3><p class="sub">Ferramentas prontas para professores, alunos e direções</p><p>Um semáforo (pode, pode com condições, não recomendado), uma verificação prévia da atividade, uma forma de indicar o uso de IA, uma verificação do aluno antes de entregar e um processo para a escola apreciar ferramentas.</p></article>
+      </div>
+      <div class="warn">⚠️ <div>A versão final das orientações portuguesas está prevista para <b>4 de janeiro de 2027</b>. Esta secção resume a versão posta em consulta pública e será revista quando sair o texto final.</div></div>
+    </section>
+    <section id="regras" class="section">
+      <div class="section-head"><span class="section-num">03</span><h2>Regras de ouro da IA na escola</h2></div>
+      <p class="section-lede">Uma síntese prática, a partir das orientações europeias e nacionais, para usar no dia a dia.</p>
+      <ol class="rules">
+        <li><div><b>A IA propõe, o professor decide</b><span>A responsabilidade pedagógica é sempre humana.</span></div></li>
+        <li><div><b>Primeiro o objetivo, depois a ferramenta</b><span>Use IA só quando ajuda a aprender melhor, não por moda.</span></div></li>
+        <li><div><b>Regras combinadas antes da tarefa</b><span>Diga se a tarefa é sem IA, com IA de apoio ou com IA integrada.</span></div></li>
+        <li><div><b>Transparência nos dois sentidos</b><span>O aluno indica quando usou IA; o professor também.</span></div></li>
+        <li><div><b>Proteja os dados</b><span>Nunca coloque nomes, notas, fotografias ou relatórios de alunos em ferramentas não aprovadas.</span></div></li>
+        <li><div><b>Respeite a idade</b><span>Confirme a idade mínima de cada ferramenta e peça autorização aos encarregados de educação quando for preciso.</span></div></li>
+        <li><div><b>Verifique sempre</b><span>A IA inventa factos e fontes com toda a confiança. Confirme antes de usar.</span></div></li>
+        <li><div><b>Procure os enviesamentos</b><span>A IA pode repetir estereótipos de género, origem ou cultura. Analise isso com os alunos.</span></div></li>
+        <li><div><b>Garanta a equidade</b><span>Não exija ferramentas pagas nem acesso que só alguns alunos têm em casa.</span></div></li>
+        <li><div><b>Avalie o processo, não só o produto</b><span>Rascunhos, versões, explicação oral e momentos sem IA mostram a aprendizagem real.</span></div></li>
+        <li><div><b>Detetores não são prova</b><span>Os detetores de IA erram. Perante dúvidas, converse com o aluno.</span></div></li>
+        <li><div><b>Ensine a pensar com a IA</b><span>Peça aos alunos que critiquem, melhorem e justifiquem o que a IA propõe.</span></div></li>
+        <li><div><b>Preserve o esforço que ensina</b><span>Se a IA faz a parte que devia ser aprendida, reformule a tarefa.</span></div></li>
+        <li><div><b>Cuide da relação humana</b><span>A IA não substitui a conversa, o feedback e a presença do professor.</span></div></li>
+        <li><div><b>Deepfakes nunca</b><span>Criar imagens ou vozes falsas de colegas ou professores é grave e pode ser crime.</span></div></li>
+        <li><div><b>Respeite os direitos de autor</b><span>Cite as fontes e não apresente como seu o trabalho de outros, nem o da IA.</span></div></li>
+        <li><div><b>Use as ferramentas aprovadas pela escola</b><span>E informe-se sobre onde ficam guardados os dados.</span></div></li>
+        <li><div><b>Continue a aprender</b><span>A IA muda depressa. Formação e partilha entre colegas fazem a diferença.</span></div></li>
+      </ol>
+    </section>
+    <section id="fontes" class="section">
+      <div class="section-head"><span class="section-num">04</span><h2>Fontes</h2></div>
+      <ol class="biblio">
+        <li><a href="https://portugal.gov.pt/gc25/comunicacao/comunicados/orientacoes-para-uso-responsavel-da-inteligencia-artificial-na-educacao-em-consulta-publica-por-30-dias" target="_blank" rel="noopener">Governo de Portugal · Orientações para uso responsável da IA na Educação em consulta pública (out. 2026)</a></li>
+        <li><a href="https://digital.gov.pt/pt/noticias/uso-responsavel-ia-escolas-janeiro-de-2027" target="_blank" rel="noopener">Portugal Digital · As orientações para um uso responsável da IA nas escolas chegarão em janeiro de 2027</a></li>
+        <li><a href="https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32024R1689" target="_blank" rel="noopener">Regulamento (UE) 2024/1689 · Regulamento da Inteligência Artificial (EUR-Lex)</a></li>
+        <li><a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus" target="_blank" rel="noopener">Future of Privacy Forum · Calendário do Regulamento da IA depois do Omnibus Digital</a></li>
+        <li><a href="https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published" target="_blank" rel="noopener">Cuatrecasas · Publicação do Omnibus Digital sobre IA</a></li>
+        <li><a href="https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai" target="_blank" rel="noopener">Parlamento Europeu · Omnibus Digital sobre IA</a></li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html"><span class="mark">TF</span><span>Tech<em>For</em>You</span></a>
+    <nav class="foot-links">
+      <a href="index.html">Vídeos</a>
+      <a href="index.html#tutoriais">Tutoriais</a>
+      <a href="prompts.html">Prompts</a>
+      <a href="radar.html">Radar de Fontes</a>
+      <a href="seguranca.html">Segurança Digital</a>
+      <a href="etica.html">Ética e IA</a>
+      <a href="livro.html">O livro</a>
+      <a href="novidades.html">Novidades</a>
+      <a href="https://www.youtube.com/@TechForYou-ww3zt" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+    <p class="foot-copy">© <span id="yy"></span> Fátima Diogo · TechForYou. Informação de caráter geral, atualizada a 31 de dezembro de 2026. Confirme sempre nas fontes oficiais.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const top = document.getElementById('top');
+  const onScroll = () => top.classList.toggle('stuck', scrollY > 8);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+  document.getElementById('yy').textContent = new Date().getFullYear();
+
+})();
+
+document.querySelectorAll('.rdrop').forEach(d=>{const b=d.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=d.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});});
+document.addEventListener('click',()=>document.querySelectorAll('.rdrop.open').forEach(d=>{d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false');}));
+</script>
+
+</body>
+</html>

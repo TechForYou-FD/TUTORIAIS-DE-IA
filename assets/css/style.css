@@ -125,6 +125,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 .main-nav a{position:relative;padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--text-muted);transition:color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);}
 .main-nav a:hover{color:var(--text);background:var(--surface);}
 
+.main-nav a{white-space:nowrap;}
+.nav-drop{position:relative;}
+.nav-drop-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--text-muted);white-space:nowrap;transition:color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);}
+.nav-drop-btn:hover,.nav-drop.open .nav-drop-btn{color:var(--text);background:var(--surface);}
+.nav-drop-btn svg{transition:transform var(--dur-fast) var(--ease);}
+.nav-drop.open .nav-drop-btn svg{transform:rotate(180deg);}
+.nav-drop-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:240px;display:flex;flex-direction:column;gap:2px;padding:8px;background:var(--bg-alt);border:1px solid var(--border-strong);border-radius:14px;box-shadow:var(--shadow-lift);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);z-index:80;}
+.nav-drop.open .nav-drop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}
+@media (hover:hover){.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}}
+.nav-drop-menu a{border-radius:10px;}
+
 .header-actions{display:flex;align-items:center;gap:10px;margin-left:auto;}
 
 .theme-toggle{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);transition:transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);}
@@ -296,6 +307,8 @@ section{padding:88px 0;position:relative;}
   .main-nav.is-open{opacity:1;transform:translateY(0);pointer-events:auto;}
   .main-nav a{padding:12px 8px;border-radius:8px;}
   .nav-toggle{display:flex;}
+  .nav-drop-btn{padding:12px 8px;border-radius:8px;width:100%;justify-content:flex-start;}
+  .nav-drop-menu{position:static;opacity:1;transform:none;pointer-events:auto;background:none;border:0;box-shadow:none;padding:0 0 0 14px;min-width:0;}
   .header-actions .btn-primary span{display:none;}
   .header-actions .btn-primary{padding:11px;}
   .hero{padding:56px 0 56px;}

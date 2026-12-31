@@ -61,9 +61,16 @@
       <a href="#videos" data-nav>Vídeos</a>
       <a href="#tutoriais" data-nav>Tutoriais</a>
       <a href="livro.html" data-nav>Livro</a>
-      <a href="prompts.html" data-nav>Prompts</a>
-      <a href="prompts.html#codigos" data-nav>Códigos</a>
-      <a href="radar.html" data-nav>Radar de Fontes</a>
+      <div class="nav-drop" id="nav-drop">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Recursos <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu">
+          <a href="prompts.html">Prompts para Professores</a>
+          <a href="prompts.html#codigos">Códigos do ChatGPT</a>
+          <a href="radar.html">Radar de Fontes</a>
+          <a href="seguranca.html">Segurança Digital</a>
+          <a href="etica.html">Ética e IA no Ensino</a>
+        </div>
+      </div>
       <a href="novidades.html" data-nav>Novidades</a>
       <a href="#sobre" data-nav>Sobre</a>
     </nav>
@@ -99,6 +106,8 @@
         <a class="quick-link" href="prompts.html"><span aria-hidden="true">✨</span> Prompts</a>
         <a class="quick-link" href="prompts.html#codigos"><span aria-hidden="true">💬</span> Códigos do ChatGPT</a>
         <a class="quick-link" href="radar.html"><span aria-hidden="true">🔎</span> Radar de Fontes</a>
+        <a class="quick-link" href="seguranca.html"><span aria-hidden="true">🛡️</span> Segurança Digital</a>
+        <a class="quick-link" href="etica.html"><span aria-hidden="true">⚖️</span> Ética e IA</a>
         <a class="quick-link" href="livro.html"><span aria-hidden="true">📖</span> Livro</a>
       </nav>
 
@@ -208,6 +217,8 @@
       <a href="prompts.html">Prompts</a>
       <a href="prompts.html#codigos">Códigos do ChatGPT</a>
       <a href="radar.html">Radar de Fontes</a>
+      <a href="seguranca.html">Segurança Digital</a>
+      <a href="etica.html">Ética e IA</a>
       <a href="novidades.html">Novidades</a>
       <a href="#videos">Vídeos</a>
       <a href="#sobre">Sobre</a>
@@ -304,5 +315,10 @@
 })();
 </script>
 
+<script>
+(function(){var d=document.getElementById('nav-drop');if(!d)return;var b=d.querySelector('button');
+b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});
+document.addEventListener('click',function(){d.classList.remove('open');b.setAttribute('aria-expanded','false');});})();
+</script>
 </body>
 </html>

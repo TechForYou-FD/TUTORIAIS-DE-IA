@@ -149,6 +149,19 @@ footer{border-top:1px solid var(--border);padding:40px 0;}
 .foot-links a{font-size:.88rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease);}
 .foot-links a:hover{color:var(--blue);}
 .foot-copy{width:100%;font-size:.78rem;color:var(--faint);border-top:1px solid var(--border);padding-top:18px;margin:6px 0 0;}
+
+/* menu Recursos */
+.rdrop{position:relative;}
+.rdrop>button{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);transition:color var(--fast) var(--ease),background var(--fast) var(--ease);white-space:nowrap;}
+.rdrop>button:hover,.rdrop.open>button,.rdrop>button.is-current{color:var(--text);background:var(--surface);}
+.rdrop>button svg{transition:transform var(--fast) var(--ease);}
+.rdrop.open>button svg{transform:rotate(180deg);}
+.rdrop-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:240px;display:flex;flex-direction:column;gap:2px;padding:8px;background:#0d1d4d;border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 24px 50px -20px #000;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease);z-index:80;}
+.rdrop.open .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}
+@media(hover:hover){.rdrop:hover .rdrop-menu,.rdrop:focus-within .rdrop-menu{opacity:1;transform:translateY(0);pointer-events:auto;}}
+.rdrop-menu a{padding:10px 14px!important;border-radius:10px!important;font-size:.9rem;font-weight:600;color:var(--muted)!important;background:none!important;white-space:nowrap;}
+.rdrop-menu a:hover,.rdrop-menu a[aria-current]{color:var(--text)!important;background:var(--surface)!important;}
+.top-nav a{white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -164,9 +177,18 @@ footer{border-top:1px solid var(--border);padding:40px 0;}
     <nav class="top-nav">
       <a href="index.html" class="hide-sm">Vídeos</a>
       <a href="index.html#tutoriais" class="hide-sm">Tutoriais</a>
-      <a href="prompts.html" class="hide-sm">Prompts</a>
-      <a href="radar.html" class="cta">Radar de Fontes</a>
+      <div class="rdrop">
+        <button type="button" class="is-current" aria-haspopup="true" aria-expanded="false">Recursos <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="rdrop-menu">
+          <a href="prompts.html">Prompts para Professores</a>
+          <a href="prompts.html#codigos">Códigos do ChatGPT</a>
+          <a href="radar.html" aria-current="page">Radar de Fontes</a>
+          <a href="seguranca.html">Segurança Digital</a>
+          <a href="etica.html">Ética e IA no Ensino</a>
+        </div>
+      </div>
       <a href="novidades.html" class="hide-sm">Novidades</a>
+      <a href="livro.html" class="cta">O livro</a>
     </nav>
   </div>
 </header>
@@ -399,10 +421,13 @@ footer{border-top:1px solid var(--border);padding:40px 0;}
     <a class="brand" href="index.html"><span class="mark">TF</span><span>Tech<em>For</em>You</span></a>
     <nav class="foot-links">
       <a href="index.html">Vídeos</a>
+      <a href="index.html#tutoriais">Tutoriais</a>
       <a href="prompts.html">Prompts</a>
+      <a href="radar.html">Radar de Fontes</a>
+      <a href="seguranca.html">Segurança Digital</a>
+      <a href="etica.html">Ética e IA</a>
       <a href="livro.html">O livro</a>
       <a href="novidades.html">Novidades</a>
-      <a href="index.html#tutoriais">Tutoriais</a>
       <a href="https://www.youtube.com/@TechForYou-ww3zt" target="_blank" rel="noopener">YouTube</a>
     </nav>
     <p class="foot-copy">© <span id="yy"></span> Fátima Diogo · TechForYou. Guia elaborado com apoio de Claude Sonnet.</p>
@@ -410,11 +435,17 @@ footer{border-top:1px solid var(--border);padding:40px 0;}
 </footer>
 
 <script>
+(() => {
   const top = document.getElementById('top');
   const onScroll = () => top.classList.toggle('stuck', scrollY > 8);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
   document.getElementById('yy').textContent = new Date().getFullYear();
+})();
 </script>
 
+<script>
+document.querySelectorAll('.rdrop').forEach(d=>{const b=d.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=d.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});});
+document.addEventListener('click',()=>document.querySelectorAll('.rdrop.open').forEach(d=>{d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false');}));
+</script>
 </body>
 </html>
